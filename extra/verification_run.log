@@ -1,0 +1,19 @@
+PDRC Computational Reproducibility Verification Log
+===================================================
+Timestamp (UTC):           2026-12-13T01:24:47Z
+Python Version:            3.12.10
+OS / Platform:             Windows-11-10.0.26300-SP0
+NumPy Version:             2.5.4
+SciPy Version:             1.18.1
+Source Script:             src/calc_p03_pdrc_cooling.py
+Script SHA-256:            da736c89600d0185052dafda2a2d50bc7d85fd95528d0264a2b25795962c0410
+Reference JSON SHA-256:    8e420cda1e1e6750f6cdcca98a2858856e69f7c630eaff9df691020a1820df54
+Hardcoded Path Detected:   False
+Isolated Test Return Code: 0
+Finite Numeric Keys Checked: 675
+Non-Finite Errors:         0
+Max Absolute Discrepancy:  0.00e+00
+Verification Verdict:      PASS (Exact numerical match)
+
+Isolated Run Stdout (local temp prefix anonymised):
+Wrote <TEMP_SANDBOX>/calculations/p03_results_summary.json and <TEMP_SANDBOX>/calculations/p03_results_summary.md successfully.

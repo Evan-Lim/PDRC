@@ -1,6 +1,6 @@
 # SHA-256 Release Manifest — Tropical PDRC Consultation & Reproducibility Package
 
-**Generated (UTC):** 2026-12-14T01:52:59Z<br>
+**Generated (UTC):** 2026-12-14T01:54:04Z<br>
 **Email Privacy Policy:** Option A (5 official university institutional emails included in private faculty consultation PDF/DOCX packages; zero plaintext student emails in public GitHub files `README.md`, `latex/`, `src/`, `outputs/`).<br>
 **Frozen Numerical Baseline Parity:** `calc_p03_pdrc_cooling.py` and `p03_results_summary.json` are bit-exact matches to frozen Phase 1–4 baselines (`675/675` finite numeric values, max absolute discrepancy `0.00e+00`).
 
@@ -17,4 +17,4 @@
 | Academic Research Proposal PDF (Private Consultation) | `Tropical_PDRC_Research_Proposal.pdf` | 2,381,885 | `5757d4d44a9fa458ef3dbcfb75579421dd0536c3e7a98fbdeb39d4a1ac81d734` |
 | 3-Page Laboratory Collaboration Plan PDF (Private Consultation) | `PDRC_Laboratory_Collaboration_Plan.pdf` | 147,588 | `145db0a1c8bec5991a4c1493a563e758686dff144e1e2d1f5d87ab247eb44ea0` |
 | Editable Word Proposal DOCX (Private Consultation) | `Tropical_PDRC_Research_Proposal.docx` | 3,126,484 | `47929839e1f36695680441e96d294f0240a359fad7308a7bea792c8df9b5385a` |
-| Supplementary Reproducibility ZIP Archive | `PDRC_Research_Supplementary.zip` | 6,709,007 | `26a9fead6e8fe67917921e05298f7c2f6d151aec307c0ec30eab68418fb5bb54` |
+| Supplementary Reproducibility ZIP Archive | `PDRC_Research_Supplementary.zip` | 6,709,026 | `7bb6e8d7a20659c3793846ae3738e54f479bf00905d99275aa82191a265dc1f6` |
