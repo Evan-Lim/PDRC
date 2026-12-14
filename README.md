@@ -1,51 +1,99 @@
-# Tropical PFAS-Free Passive Daytime Radiative Cooling (PDRC) — Computational & LaTeX Reproducibility Package
+# Tropical PFAS-Free Passive Daytime Radiative Cooling (PDRC)
 
-## Overview
+**PFAS-Free Passive Daytime Radiative Cooling Coatings for Biofouling-Resistant Tropical Outdoor Infrastructure**
 
-This repository provides the reproducible Python radiative-transfer, coupled envelope-conduction, Battery Energy Storage System (BESS) cooling, and supplementary U.S. EPA AP-42 storage-tank evaporative loss simulation suite supporting our pre-experimental academic research proposal:
+> **Pre-Experimental Research Proposal & Reproducibility Repository** (13th SMU Lee Kuan Yew Global Business Plan Competition — Beta Track)<br>
+> **Status:** Computational Modelling & Pre-Experimental Design Stage *(no physical coupons, laboratory optical spectra, biofouling assays, or supplier quotations completed to date)*
 
-> **PFAS-Free Passive Daytime Radiative Cooling Coatings for Biofouling-Resistant Tropical Outdoor Infrastructure**<br>
-> **Authors:** Evan Lim Hong Yan (UM, Electrical Engineering), Foo Zhang Ze (UPM, Forestry & Environment), Lian Yu Herng (USM, Bachelor in Computer Science [Intelligent Computing] with Honours), Darren Tan Yik Wei (UTM, Chemical & Energy Engineering), and Teoh Yi Hui (UniMAP, Accounting)<br>
-> **Repository:** https://github.com/Evan-Lim/PDRC<br>
-> *Author institutional contact emails are provided in the private faculty consultation PDF package and omitted from this public repository for privacy.*
+<p align="center">
+  <a href="#research-overview"><b>Overview</b></a> ·
+  <a href="#graphical-abstract"><b>Graphical Abstract</b></a> ·
+  <a href="#key-computational-results"><b>Key Results</b></a> ·
+  <a href="#supplementary-analysis"><b>Supplementary Case</b></a> ·
+  <a href="#reproducibility"><b>Reproducibility</b></a> ·
+  <a href="#repository-structure"><b>Structure</b></a> ·
+  <a href="#research-status--limitations"><b>Limitations</b></a> ·
+  <a href="#release-integrity"><b>Integrity</b></a>
+</p>
 
-### Plain-English Summary
+### Research Team
 
-Outdoor utility Battery Energy Storage System (BESS) enclosures in Malaysia and Singapore operate under intense year-round equatorial sunlight and high humidity. Conventional white coatings reflect only ~80–83% of sunlight and rapidly darken under nocturnal dew and tropical algal biofilms (*Chlorella* / *Trentepohlia*), increasing cooling electricity loads. We propose a spray-applicable, **PFAS-free, non-biocidal passive daytime radiative cooling (PDRC)** composite coating with **proposed performance targets** of solar reflectance `R_solar ≥ 0.970` (`0.3–2.5 μm`) and atmospheric-window spectral emittance `ε_8–13 ≥ 0.90` (`8–13 μm`), topped with a water-repellent siloxane/nano-`SiO2` layer (`WCA ≥ 150°` target) to shed dew without leachable heavy-metal biocides.
+| Member | University & Programme |
+| :--- | :--- |
+| **Evan Lim Hong Yan** *(Team Lead)* | Universiti Malaya (UM) — Department of Electrical Engineering |
+| **Foo Zhang Ze** | Universiti Putra Malaysia (UPM) — Faculty of Forestry and Environment |
+| **Lian Yu Herng** | Universiti Sains Malaysia (USM) — Bachelor in Computer Science (Intelligent Computing) with Honours |
+| **Darren Tan Yik Wei** | Universiti Teknologi Malaysia (UTM) — Faculty of Chemical and Energy Engineering |
+| **Teoh Yi Hui** | Universiti Malaysia Perlis (UniMAP) — Faculty of Business and Communication (Accounting) |
 
-Our deterministic Python model (`src/calc_p03_pdrc_cooling.py`) shows that high equatorial water vapour (`~41 mm PWV`) lowers idealised peak cooling power by 67% relative to dry climates (`107.4 → 35.4 W m⁻²`) and that low-`U` insulated commercial roofs (`U = 0.5 W m⁻² K⁻¹`) decouple exterior cooling from chiller load (`20,232 kWh yr⁻¹`, `37.1-yr` payback). Consequently, **tropical outdoor BESS enclosures** (`U = 1.2 W m⁻² K⁻¹`) serve as our sole **primary research and experimental target**, while fixed-roof VOC storage tanks (`U = 4.0 W m⁻² K⁻¹`, EPA AP-42) are retained strictly as a **supplementary computational case study**.
-
-All numerical predictions reported in the proposal are deterministic computational outputs generated prior to physical laboratory synthesis. **No physical coating coupons, UV–Vis–NIR/FTIR optical spectra, biofouling assays, or supplier quotations have been completed by the team.** Stage 1 laboratory validation focuses on fabricating ~24 flat coupons (WP1) and measuring `0.3–2.5 μm` reflectance and `8–13 μm` spectral emittance (WP2; noting that portable ASTM C1371 emissometry provides broadband total hemispherical screening only, not spectrally resolved `8–13 μm` spectroscopy).
-
-> **Filename provenance note:** The solver retains its original immutable filename `calc_p03_pdrc_cooling.py` (and output `p03_results_summary.json`) from our multi-topic screening phase (`p03` = third screened engineering model) so that SHA-256 checksums and traceability to the frozen calculation baseline remain unbroken.
-
----
-
-## Repository Structure
-
-```text
-PDRC_Research_Supplementary/
-├── README.md                              # Reproducibility & LaTeX collaboration guide
-├── requirements.txt                       # Minimal Python dependencies (numpy, scipy)
-├── .gitignore                             # Python & VS Code LaTeX Workshop ignore rules
-├── src/
-│   └── calc_p03_pdrc_cooling.py           # Exact immutable Python physics & AP-42 solver (825 lines)
-├── outputs/
-│   ├── p03_results_summary.json           # Full machine-readable model outputs (675 numeric values)
-│   ├── p03_results_summary.md             # Summary Markdown table report
-│   └── verification_run.log               # Isolated reproduction log & SHA-256 checksums
-├── figures/                               # Publication-grade vector (SVG/PDF) & 300 DPI PNG figures
-└── latex/                                 # Editable LaTeX proposal for VS Code LaTeX Workshop / Overleaf
-    ├── Tropical_PDRC_Research_Proposal.tex
-    ├── references.bib
-    └── figures/                           # PDF/JPG assets referenced by main .tex file
-```
+*Author institutional contact emails are provided in the private faculty consultation PDF package (`Tropical_PDRC_Research_Proposal.pdf` and `PDRC_Laboratory_Collaboration_Plan.pdf`) and intentionally omitted from this public repository for privacy.*
 
 ---
 
-## Quick Reproduction Instructions
+## Research Overview
+
+* **The Tropical Engineering Problem:** Outdoor utility **Battery Energy Storage System (BESS)** enclosures in Malaysia and Singapore operate under intense year-round equatorial irradiance and high atmospheric humidity (`~41 mm` precipitable water vapour). Conventional white industrial coatings reflect only `~80–83%` of sunlight and suffer rapid optical darkening from nocturnal dew condensation and tropical algal biofilms (*Chlorella* / *Trentepohlia*), elevating enclosure skin temperatures and auxiliary HVAC electricity demand.
+* **Why Tropical Outdoor BESS Enclosures (Primary Target):** Our coupled thermal-envelope simulations show that well-insulated commercial building roofs (`U = 0.5 W m⁻² K⁻¹`) thermally decouple exterior cooling from indoor chiller savings (`20,232 kWh yr⁻¹`, `37.1-yr` simple payback). In contrast, steel outdoor BESS enclosures (`U = 1.2 W m⁻² K⁻¹`, year-round continuous thermal management) exhibit substantially stronger thermal coupling to exterior coating reflectance, establishing **tropical outdoor BESS enclosures** as our sole **primary research and experimental target**.
+* **Why a PFAS-Free, Non-Biocidal PDRC Coating:** We propose a spray-applicable porous polymer–inorganic composite with **proposed optical targets** of AM1.5G solar reflectance `R_solar ≥ 0.970` (`0.3–2.5 μm`) and atmospheric-window spectral emittance `ε_8–13 ≥ 0.90` (`8–13 μm`), protected by a fluorine-free hydrophobic siloxane/nano-`SiO2` topcoat (`WCA ≥ 150°` target) designed to shed nocturnal dew and delay biofouling without regulated PFAS or leachable heavy-metal biocides.
+
+---
+
+## Graphical Abstract
+
+<p align="center">
+  <img src="figures/fig_p01_nature_mechanism.png" alt="Proposed 4-layer PFAS-free PDRC coating architecture and substrate thermal-coupling scoping schematic" width="840">
+</p>
+
+<p align="center"><em><b>Figure 1 (Proposed Architecture &amp; Scoping Logic):</b> Four-layer spray-applicable PFAS-free PDRC coating stack illustrating solar back-scattering (<code>0.3–2.5 μm</code>), longwave infrared emission through the <code>8–13 μm</code> atmospheric transparency window, non-biocidal siloxane/nano-<code>SiO2</code> moisture shedding, and the thermal-coupling rationale for targeting outdoor BESS enclosures over insulated commercial roofs. Conceptual pre-experimental design schematic.</em></p>
+
+---
+
+## Key Computational Results
+
+> **Pre-Experimental Modelling Notice:** All numerical values and curves below are **deterministic computational model predictions** produced by `src/calc_p03_pdrc_cooling.py` prior to laboratory synthesis. They define quantitative engineering hypotheses and target specifications, **not experimental measurements**.
+
+<p align="center">
+  <img src="figures/fig_p01_nature_cliff_envelope.png" alt="Four-panel computational radiative-transfer, 2D optical feasibility contour, roof U-value decoupling, and BESS cooling results" width="860">
+</p>
+
+<p align="center"><em><b>Figure 2 (Computational Model Outputs — Pre-Experimental):</b> (<b>a</b>) Analytical spectral radiance exchange (<code>2.5–30 μm</code>) calibrated to MODTRAN humidity profiles showing <code>67%</code> equatorial cooling attenuation from dry desert (<code>107.4 W m⁻²</code>) to Singapore clear sky (<code>35.4 W m⁻²</code>); (<b>b</b>) 2D daytime net cooling feasibility map across <code>R_solar × broadband ε</code> identifying the tropical zero-cooling boundary near <code>R_solar = 0.950</code>; (<b>c</b>) coupled roof thermal decoupling versus envelope <code>U</code>-value; and (<b>d</b>) modelled annual HVAC electricity savings for a 40-ft tropical outdoor BESS enclosure (<code>75 m²</code>, <code>U = 1.2 W m⁻² K⁻¹</code>, <code>COP = 3.0</code>).</em></p>
+
+### Model Highlights & Traceability to Proposal
+
+| Solver Function / JSON Key (`src/calc_p03_pdrc_cooling.py`) | Proposal Mapping | Key Modelled Output *(Computational Prediction)* |
+| :--- | :--- | :--- |
+| `planck_spectral_radiance`, `atm_zenith_transmittance`, `compute_radiative_fluxes` (`climate_regime_comparison`) | Sec. 6 · Fig. 4a, Table 5 | Equatorial humidity (`~41 mm PWV`, `ε_sky,eff = 0.887`) lowers idealised peak cooling power by `67%` vs. dry desert (`107.4 → 35.4 W m⁻²` at `R_solar = 0.970`, `G = 1,000 W m⁻²`). |
+| `net_cooling_power`, `solve_equilibrium_temp` (`solar_reflectance_sensitivity_sg`, `emittance_hc_sweep`) | Sec. 6, 8 · Fig. 4b, Table 5 | Net sub-ambient cooling in Singapore clear sky collapses below `R_solar ≈ 0.950` (`+50 W m⁻²` parasitic solar load per `0.050` reflectance loss), explaining why biofouling resistance is mission-critical. |
+| `solve_coupled_roof_temp` (`building_roof_engineering_check`) | Sec. 6, App. A · Fig. 4c, Table A1 | Insulated Singapore commercial roofs (`U = 0.5 W m⁻² K⁻¹`) save `20,232 kWh yr⁻¹` (`8.17 t CO₂ yr⁻¹`, `37.1-yr` payback), confirming low-`U` roofs are economically decoupled. |
+| `outdoor_bess_enclosure_scenario` | Sec. 6, 11.2 · Fig. 4d, Fig. 5b, Table 10 | 40-ft BESS enclosure (`75 m²`, `U = 1.2 W m⁻² K⁻¹`): peak skin temperature drops `41.89 → 29.32 °C`, saving `468–1,377 kWh yr⁻¹` (`450 W m⁻²` annual daytime mean); preliminary OEM incremental payback `1.8–3.0 yr` *(unquoted cost estimates)*. |
+
+---
+
+## Supplementary Analysis
+
+Fixed-roof petrochemical VOC storage tanks (`U = 4.0 W m⁻² K⁻¹`, modelled via U.S. EPA AP-42 Chapter 7.1) are retained strictly as a **supplementary computational case study** to illustrate biofouling sensitivity on uninsulated metallic industrial assets. They are **not** part of the primary Stage 1 BESS experimental validation scope.
+
+<details>
+<summary><b>Click to expand: Supplementary Computational Case Study — Fixed-Roof VOC Storage Tanks (EPA AP-42) &amp; Preliminary Payback Sensitivity</b></summary>
+
+<br>
+
+<p align="center">
+  <img src="figures/fig_p01_nature_voc_payback.png" alt="Supplementary EPA AP-42 VOC tank standing loss comparison and preliminary industrial payback sensitivity" width="800">
+</p>
+
+<p align="center"><em><b>Figure 3 (Supplementary Computational Case Study — Pre-Experimental):</b> (<b>a</b>) Modelled U.S. EPA AP-42 Ch. 7.1 standing evaporative losses for a 10 m diameter fixed-roof tank (<code>U = 4.0 W m⁻² K⁻¹</code>): fresh PDRC reduces modelled toluene standing loss by <code>48.0%</code> vs. conventional white (<code>82.1%</code> vs. grey), falling sharply to <code>10.9%</code> if biofouling degrades reflectance to <code>R_solar = 0.860</code>; (<b>b</b>) preliminary simple payback sensitivity across industrial asset classes using literature/unquoted cost estimates (requires supplier validation).</em></p>
+
+* **Traceability:** `antoine_vp_kpa` (`voc_tank_breathing_loss_sensitivity`) → Proposal Sec. 6 & Sec. 11.2, Fig. 5a–b, Table 5, Table 10.
+
+</details>
+
+---
+
+## Reproducibility
 
 ### 1. Environment Setup (Python 3.10–3.12)
+
 ```bash
 python -m venv .venv
 # Windows PowerShell:
@@ -57,32 +105,66 @@ pip install -r requirements.txt
 ```
 
 ### 2. Run the Physics & Engineering Model
+
 ```bash
 python src/calc_p03_pdrc_cooling.py
 ```
-> **Path note:** `calc_p03_pdrc_cooling.py` writes `p03_results_summary.json` and `p03_results_summary.md` relative to its script location (`Path(__file__).resolve().parent`). Running the script inside `src/` writes outputs to `src/`; compare against `outputs/p03_results_summary.json` to verify bit-for-bit numerical equivalence (`max |delta| = 0.00e+00` across all 675 finite outputs).
 
-### 3. Collaborate on the LaTeX Proposal in VS Code
-1. Install the **LaTeX Workshop** extension in VS Code (with TeX Live or MiKTeX) or upload the `latex/` folder to Overleaf.
-2. Open `latex/Tropical_PDRC_Research_Proposal.tex` and compile with `pdflatex -> bibtex -> pdflatex -> pdflatex`.
+* **Outputs & Parity Check:** `calc_p03_pdrc_cooling.py` writes `p03_results_summary.json` (675 numeric outputs) and `p03_results_summary.md` relative to its script directory (`src/`). Compare generated values against the frozen reference archive in `outputs/p03_results_summary.json` to confirm exact numerical reproducibility (logged in `outputs/verification_run.log`).
+* **Filename Provenance Note:** The solver retains its original immutable filename `calc_p03_pdrc_cooling.py` (`p03` = third screened engineering model during early topic screening) so that SHA-256 checksums and traceability to the frozen calculation baseline remain unbroken.
 
----
+### 3. Compile the LaTeX Proposal (VS Code LaTeX Workshop / Overleaf)
 
-## Traceability Map: Code & JSON Keys → Proposal Sections, Tables & Figures
-
-| Script Function / JSON Key | Proposal Section | Proposal Table / Figure | Description |
-| :--- | :--- | :--- | :--- |
-| `planck_spectral_radiance`, `atm_zenith_transmittance`, `compute_radiative_fluxes` (`climate_regime_comparison`) | Sec. 6 | Fig. 4a, Table 5 | Hemispherical spectral integration (`2.5–50.0 μm`, 2,000 wavelength × 90 polar angle points) contrasting dry desert (`107.4 W m⁻²`) vs. Singapore clear sky (`35.4 W m⁻²`) |
-| `net_cooling_power`, `solve_equilibrium_temp` (`solar_reflectance_sensitivity_sg`, `emittance_hc_sweep`) | Sec. 6, Sec. 8 | Fig. 4b, Table 5 | 2D daytime net cooling feasibility over `R_solar` (0.83–1.00) × broadband `ε` (0.70–0.98) and `R_solar = 0.950` zero-cooling cutoff |
-| `solve_coupled_roof_temp` (`building_roof_engineering_check`) | Sec. 6, App. A | Fig. 4c, Table 5, Table A1 | Coupled surface balance (`U = 0.3–3.0 W m⁻² K⁻¹`) showing `20,232 kWh yr⁻¹` (`8.17 t CO₂ yr⁻¹`, `37.1 yr` payback) on insulated SG roofs (`U = 0.5`) |
-| `outdoor_bess_enclosure_scenario` | Sec. 6, Sec. 11.2 | Fig. 4d, Fig. 5b, Table 5, Table 10 | 40-ft BESS (`75 m²`, `U = 1.2`, `COP = 3.0`): skin drop `41.89 → 29.32 °C`, `468–1,377 kWh yr⁻¹` (`450 W m⁻²`), OEM incremental payback `1.8–3.0 yr` |
-| `antoine_vp_kpa` (`voc_tank_breathing_loss_sensitivity`) | Sec. 6, Sec. 11.2 | Fig. 5a, Fig. 5b, Table 5, Table 10 | Full EPA AP-42 Ch. 7.1 standing evaporative loss (`D = 10 m`, `U = 4.0`): toluene `−48.0%` vs. white (`−82.1%` vs. grey), falling to `−10.9%` if biofouled to `R = 0.860` |
+1. Install the **LaTeX Workshop** extension in VS Code (with TeX Live or MiKTeX) or upload `latex/` to Overleaf.
+2. Open `latex/Tropical_PDRC_Research_Proposal.tex` and build via `pdflatex -> bibtex -> pdflatex -> pdflatex`.
 
 ---
 
-## Checksums & Verification Metadata
+## Repository Structure
 
-- **Verified Python Runtime:** Python `3.12.10`, NumPy `2.5.4`, SciPy `1.18.1`
-- **`src/calc_p03_pdrc_cooling.py` SHA-256:** `da736c89600d0185052dafda2a2d50bc7d85fd95528d0264a2b25795962c0410`
-- **`outputs/p03_results_summary.json` SHA-256:** `8e420cda1e1e6750f6cdcca98a2858856e69f7c630eaff9df691020a1820df54`
-- **Reproducibility Audit:** `675/675` finite numeric outputs reproduced identically (`max |delta| = 0.00e+00`, logged in `outputs/verification_run.log`).
+```text
+PDRC/
+├── README.md                              # Project overview, visual highlights & reproduction guide
+├── LICENSE                                # Repository license
+├── RELEASE_MANIFEST_SHA256.md             # SHA-256 checksum manifest across release artifacts
+├── requirements.txt                       # Minimal Python dependencies (numpy, scipy)
+├── .gitignore                             # Python & LaTeX Workshop ignore rules
+├── src/
+│   └── calc_p03_pdrc_cooling.py           # Immutable Python radiative-transfer, BESS & AP-42 solver (825 lines)
+├── outputs/
+│   ├── p03_results_summary.json           # Machine-readable frozen model outputs (675 numeric values)
+│   ├── p03_results_summary.md             # Structured summary table output
+│   └── verification_run.log               # Isolated reproduction log & baseline SHA-256 verification
+├── figures/
+│   ├── fig_p01_nature_mechanism.{png,svg,pdf}       # Graphical Abstract (4-layer PFAS-free PDRC & scoping)
+│   ├── fig_p01_nature_cliff_envelope.{png,svg,pdf}  # 4-panel spectral, 2D contour, roof & BESS outputs
+│   ├── fig_p01_nature_voc_payback.{png,svg,pdf}     # Supplementary EPA AP-42 & payback sensitivity
+│   └── p01_*.jpg                                    # Attributed reference imagery used inside LaTeX manuscript
+└── latex/
+    ├── Tropical_PDRC_Research_Proposal.tex          # Editable LaTeX manuscript (26 IEEE citations)
+    ├── references.bib                               # Verified 26-entry BibTeX bibliography
+    └── figures/                                     # PDF/JPG assets linked by the .tex source
+```
+
+---
+
+## Research Status & Limitations
+
+To ensure transparent academic review, please note the exact boundary between completed computational work and proposed laboratory validation:
+
+* **Pre-Experimental Stage:** All optical, thermal, energy, and evaporative results are analytical/computational model outputs only.
+* **No Physical Coating Fabrication Completed:** No PFAS-free binder–pigment formulations or flat coated coupons have been synthesised to date.
+* **No Laboratory Measurements Completed:** No `UV–Vis–NIR` integrating-sphere (`0.3–2.5 μm`) reflectance spectra, `FTIR` (`8–13 μm`) spectral emittance measurements, water contact angle tests, or tropical biofouling assays have been executed. *(In our Stage 1 Laboratory Collaboration Plan, portable `ASTM C1371` thermal emissometry is explicitly restricted to a preliminary broadband total hemispherical screening fallback and is not treated as spectrally resolved `8–13 μm` atmospheric-window emittance spectroscopy.)*
+* **No Supplier-Validated Commercial Quotations:** Industrial coating costs and simple payback estimates (`1.8–3.0 yr` OEM incremental BESS case) rely on literature/engineering ranges and have not yet been validated by toll-blender or EPC quotations.
+* **No Confirmed Host Laboratory Yet:** Supervised laboratory access, instrument scheduling, and faculty collaboration remain under academic consultation.
+
+---
+
+## Release Integrity
+
+* **Verified Python Runtime:** Python `3.12.10`, NumPy `2.5.4`, SciPy `1.18.1`
+* **Frozen Solver (`src/calc_p03_pdrc_cooling.py`) SHA-256:**<br>
+  `da736c89600d0185052dafda2a2d50bc7d85fd95528d0264a2b25795962c0410`
+* **Frozen Output (`outputs/p03_results_summary.json`) SHA-256:**<br>
+  `8e420cda1e1e6750f6cdcca98a2858856e69f7c630eaff9df691020a1820df54`
+* **Full Release Checksums:** See [`RELEASE_MANIFEST_SHA256.md`](RELEASE_MANIFEST_SHA256.md) for SHA-256 hashes covering the public reproducibility package (`PDRC_Research_Supplementary.zip`) and the private faculty consultation deliverables (`Tropical_PDRC_Research_Proposal.pdf`, `PDRC_Laboratory_Collaboration_Plan.pdf`, and `Tropical_PDRC_Research_Proposal.docx`).
