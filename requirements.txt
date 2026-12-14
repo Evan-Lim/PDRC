@@ -1,3 +1,6 @@
-# Minimal verified runtime dependencies for src/calc_p03_pdrc_cooling.py
+# Minimal verified runtime dependencies
+# Core physics & engineering solver (src/calc_p03_pdrc_cooling.py):
 numpy>=2.0
 scipy>=1.0
+# Publication figure & 2D contour generator (src/generate_pdrc_figures.py):
+matplotlib>=3.8

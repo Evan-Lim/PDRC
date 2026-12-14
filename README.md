@@ -110,10 +110,28 @@ pip install -r requirements.txt
 python src/calc_p03_pdrc_cooling.py
 ```
 
-* **Outputs & Parity Check:** `calc_p03_pdrc_cooling.py` writes `p03_results_summary.json` (675 numeric outputs) and `p03_results_summary.md` relative to its script directory (`src/`). Compare generated values against the frozen reference archive in `outputs/p03_results_summary.json` to confirm exact numerical reproducibility (logged in `outputs/verification_run.log`).
+* **Outputs & Parity Check:** `calc_p03_pdrc_cooling.py` writes `p03_results_summary.json` (675 numeric outputs) and `p03_results_summary.md` relative to its script directory (`src/`). Compare generated values against the frozen reference archive in `outputs/p03_results_summary.json` to confirm exact numerical reproducibility.
 * **Filename Provenance Note:** The solver retains its original immutable filename `calc_p03_pdrc_cooling.py` (`p03` = third screened engineering model during early topic screening) so that SHA-256 checksums and traceability to the frozen calculation baseline remain unbroken.
 
-### 3. Compile the LaTeX Proposal (VS Code LaTeX Workshop / Overleaf)
+### 3. Regenerate Figures & 2D Contours (Optional)
+
+```bash
+python src/generate_pdrc_figures.py
+# Or test into a temporary folder without touching figures/:
+python src/generate_pdrc_figures.py --out-dir ./tmp_figures
+```
+
+* Computes the `2.5–30 μm` spectral radiance curves (Fig. 4a) and `100 × 57` 2D `(R_solar × broadband ε)` feasibility contour (Fig. 4b) directly from `src/calc_p03_pdrc_cooling.py`, verifies exact closure against `outputs/p03_results_summary.json`, and exports `.svg`, `.pdf`, and 600 DPI `.png` files.
+
+### 4. Automated End-to-End Verification
+
+```bash
+python extra/verify_reproducibility.py --with-figures
+```
+
+* Runs the solver and figure script in an isolated temporary sandbox without modifying repository files, verifying exact `675/675` numerical parity and anchor assertions (archived baseline log in [`extra/verification_run.log`](extra/verification_run.log)).
+
+### 5. Compile the LaTeX Proposal (VS Code LaTeX Workshop / Overleaf)
 
 1. Install the **LaTeX Workshop** extension in VS Code (with TeX Live or MiKTeX) or upload `latex/` to Overleaf.
 2. Open `latex/Tropical_PDRC_Research_Proposal.tex` and build via `pdflatex -> bibtex -> pdflatex -> pdflatex`.
@@ -122,28 +140,34 @@ python src/calc_p03_pdrc_cooling.py
 
 ## Repository Structure
 
+Core publishable submission files (`latex/`, `src/`, `outputs/`, `figures/`) are kept clean at the repository root, while supporting verification scripts, logs, and checksum manifests are organised in `extra/`.
+
 ```text
 PDRC/
 ├── README.md                              # Project overview, visual highlights & reproduction guide
 ├── LICENSE                                # Repository license
-├── RELEASE_MANIFEST_SHA256.md             # SHA-256 checksum manifest across release artifacts
-├── requirements.txt                       # Minimal Python dependencies (numpy, scipy)
+├── requirements.txt                       # Minimal Python dependencies (numpy, scipy, matplotlib)
 ├── .gitignore                             # Python & LaTeX Workshop ignore rules
-├── src/
-│   └── calc_p03_pdrc_cooling.py           # Immutable Python radiative-transfer, BESS & AP-42 solver (825 lines)
-├── outputs/
+├── src/                                   # Core computational & figure-generation code
+│   ├── calc_p03_pdrc_cooling.py           # Immutable Python radiative-transfer, BESS & AP-42 solver (825 lines)
+│   └── generate_pdrc_figures.py           # Portable 2D contour, spectral & multi-panel Matplotlib figure script
+├── outputs/                               # Core published simulation datasets
 │   ├── p03_results_summary.json           # Machine-readable frozen model outputs (675 numeric values)
-│   ├── p03_results_summary.md             # Structured summary table output
-│   └── verification_run.log               # Isolated reproduction log & baseline SHA-256 verification
-├── figures/
+│   └── p03_results_summary.md             # Structured summary table output
+├── figures/                               # Publication-grade vector (SVG/PDF) & PNG figures
 │   ├── fig_p01_nature_mechanism.{png,svg,pdf}       # Graphical Abstract (4-layer PFAS-free PDRC & scoping)
 │   ├── fig_p01_nature_cliff_envelope.{png,svg,pdf}  # 4-panel spectral, 2D contour, roof & BESS outputs
 │   ├── fig_p01_nature_voc_payback.{png,svg,pdf}     # Supplementary EPA AP-42 & payback sensitivity
 │   └── p01_*.jpg                                    # Attributed reference imagery used inside LaTeX manuscript
-└── latex/
-    ├── Tropical_PDRC_Research_Proposal.tex          # Editable LaTeX manuscript (26 IEEE citations)
-    ├── references.bib                               # Verified 26-entry BibTeX bibliography
-    └── figures/                                     # PDF/JPG assets linked by the .tex source
+├── latex/                                 # Publishable editable LaTeX manuscript source
+│   ├── Tropical_PDRC_Research_Proposal.tex          # Editable LaTeX manuscript (26 IEEE citations)
+│   ├── references.bib                               # Verified 26-entry BibTeX bibliography
+│   └── figures/                                     # PDF/JPG assets linked by the .tex source
+└── extra/                                 # Supporting verification tools, logs & release metadata
+    ├── README.md                                    # Index of supporting reproducibility materials
+    ├── verify_reproducibility.py                    # Isolated sandbox solver & figure parity verifier
+    ├── verification_run.log                         # Archived anonymised reproduction & SHA-256 log
+    └── RELEASE_MANIFEST_SHA256.md                   # SHA-256 checksum manifest across release artifacts
 ```
 
 ---
@@ -167,4 +191,4 @@ To ensure transparent academic review, please note the exact boundary between co
   `da736c89600d0185052dafda2a2d50bc7d85fd95528d0264a2b25795962c0410`
 * **Frozen Output (`outputs/p03_results_summary.json`) SHA-256:**<br>
   `8e420cda1e1e6750f6cdcca98a2858856e69f7c630eaff9df691020a1820df54`
-* **Full Release Checksums:** See [`RELEASE_MANIFEST_SHA256.md`](RELEASE_MANIFEST_SHA256.md) for SHA-256 hashes covering the public reproducibility package (`PDRC_Research_Supplementary.zip`) and the private faculty consultation deliverables (`Tropical_PDRC_Research_Proposal.pdf`, `PDRC_Laboratory_Collaboration_Plan.pdf`, and `Tropical_PDRC_Research_Proposal.docx`).
+* **Full Release Checksums:** See [`extra/RELEASE_MANIFEST_SHA256.md`](extra/RELEASE_MANIFEST_SHA256.md) for SHA-256 hashes covering the public reproducibility package (`PDRC_Research_Supplementary.zip`) and the private faculty consultation deliverables (`Tropical_PDRC_Research_Proposal.pdf`, `PDRC_Laboratory_Collaboration_Plan.pdf`, and `Tropical_PDRC_Research_Proposal.docx`).
