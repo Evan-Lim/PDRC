@@ -1,0 +1,794 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[a4paper,top=25mm,bottom=25mm,left=26mm,right=26mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{cite}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[colorlinks=true,citecolor=blue!55!black,linkcolor=blue!55!black,urlcolor=blue!55!black]{hyperref}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\itshape Tropical PFAS-Free Passive Daytime Radiative Cooling Research Proposal}
+\fancyhead[R]{\footnotesize Page \thepage\ of \pageref{LastPage}}
+\renewcommand{\headrulewidth}{0.4pt}
+
+\lstset{
+  basicstyle=\ttfamily\scriptsize,
+  breaklines=true,
+  frame=tb,
+  backgroundcolor=\color{gray!7},
+  columns=fullflexible,
+  keepspaces=true,
+  showstringspaces=false
+}
+
+\begin{document}
+\thispagestyle{plain}
+
+\noindent{\small\bfseries ACADEMIC RESEARCH PROPOSAL \textbullet\ PRE-EXPERIMENTAL STUDY \hfill December 2026}
+\par\vspace{3pt}\hrule\vspace{10pt}
+
+\noindent{\LARGE\bfseries PFAS-Free Passive Daytime Radiative Cooling Coatings for Biofouling-Resistant Tropical Outdoor Infrastructure}\par\vspace{4pt}
+\noindent{\large\itshape A Pre-Experimental Computational and Experimental Research Proposal for Outdoor Battery Energy Storage System Enclosures}\par\vspace{9pt}
+
+\noindent{\normalsize\bfseries Evan Lim Hong Yan$^{1}$, Foo Zhang Ze$^{2}$, Lian Yu Herng$^{3}$, Darren Tan Yik Wei$^{4}$, and Teoh Yi Hui$^{5}$}\par\vspace{4pt}
+\noindent{\footnotesize
+$^{1}$\textit{Department of Electrical Engineering, Faculty of Engineering, Universiti Malaya (UM), Kuala Lumpur, Malaysia}\\
+$^{2}$\textit{Faculty of Forestry and Environment, Universiti Putra Malaysia (UPM), Serdang, Selangor, Malaysia}\\
+$^{3}$\textit{School of Computer Sciences, Bachelor in Computer Science (Intelligent Computing) with Honours, Universiti Sains Malaysia (USM), Penang, Malaysia}\\
+$^{4}$\textit{Faculty of Chemical and Energy Engineering, Universiti Teknologi Malaysia (UTM), Johor Bahru, Malaysia}\\
+$^{5}$\textit{Faculty of Business and Communication (Accounting), Universiti Malaysia Perlis (UniMAP), Perlis, Malaysia}\\
+}\par\vspace{5pt}
+\noindent{\footnotesize\textbf{Study Status:} Pre-experimental computational and experimental research proposal prepared for university faculty consultation and prospective laboratory collaboration (no laboratory access or physical testing completed to date). Primary research and experimental target: tropical outdoor BESS enclosures; VOC storage tanks are included strictly as a supplementary computational case study. Author institutional contact emails are provided in the private faculty consultation PDF package.}\par\vspace{8pt}
+
+\hrule\vspace{6pt}
+\noindent\textbf{Abstract}\par\vspace{3pt}
+{\small
+Passive daytime radiative cooling (PDRC) dissipates heat directly to outer space (3 K) through the 8--13 $\mu$m atmospheric transparency window while reflecting incident solar radiation across 0.3--2.5 $\mu$m \cite{raman2014,zhai2017,mandal2018,li2021}. Translating dry-climate radiative cooling demonstrations to equatorial Malaysia and Singapore, however, is constrained by high precipitable water vapour (PWV $\approx$ 41 mm; 5,119.4 atm$\cdot$cm), recurrent nocturnal dew condensation, rapid biological colonisation by \textit{Trentepohlia} and \textit{Chlorella} biofilms, and growing environmental scrutiny of fluorinated polymer binders \cite{nwaji2025,han2020,han2022criteria,han2022coating,nie2026,asmone2020,trosseille2021,lohmann2020}. This document presents a pre-experimental computational and laboratory research proposal investigating a spray-applicable, per- and polyfluoroalkyl substance (PFAS)-free, surface-TiO\textsubscript{2}-free porous composite coating with proposed performance targets of solar reflectance \textit{R}\textsubscript{solar} $\ge$ 0.970 and long-wave infrared (LWIR) atmospheric-window emittance $\varepsilon$\textsubscript{8--13} $\ge$ 0.90 for tropical outdoor infrastructure.
+
+Prior to physical synthesis, a reproducible one-dimensional spectral-radiative, coupled-conduction, and supplementary U.S. EPA AP-42 Chapter 7.1 evaporative model was implemented in Python (\texttt{calc\_p03\_pdrc\_cooling.py}, supplied in the accompanying supplementary package). Under Singapore clear-sky midday conditions (\textit{T}\textsubscript{amb} = 32 $^\circ$C, \textit{G} = 1,000 W m\textsuperscript{$-$2}, \textit{h}\textsubscript{c} = 6 W m\textsuperscript{$-$2} K\textsuperscript{$-$1}), high equatorial water vapour reduces idealised broadband cooling power by 67\%, from 107.4 W m\textsuperscript{$-$2} in dry desert air to 35.4 W m\textsuperscript{$-$2} (sub-ambient cooling $\Delta$\textit{T}\textsubscript{sub} = 2.96 $^\circ$C), leaving a narrow optical tolerance above the \textit{P}\textsubscript{net} = 0 cutoff near \textit{R}\textsubscript{solar} $\approx$ 0.945--0.950. Coupled heat-transfer modelling further demonstrates that well-insulated building roofs (\textit{U} = 0.5 W m\textsuperscript{$-$2} K\textsuperscript{$-$1}) thermally decouple exterior cooling from indoor chiller load, yielding 20,232 kWh yr\textsuperscript{$-$1} (8.17 t CO\textsubscript{2} yr\textsuperscript{$-$1}) on a 10,000 m\textsuperscript{2} roof versus 228,125 kWh yr\textsuperscript{$-$1} under uncoupled estimates \cite{zingre2015,ema2025}. Research focus therefore centres on high-\textit{U} uninsulated metallic enclosures---with outdoor 40-ft Battery Energy Storage System (BESS) containers (\textit{U} = 1.2 W m\textsuperscript{$-$2} K\textsuperscript{$-$1}, predicted envelope savings of 468--1,377 kWh yr\textsuperscript{$-$1} at 450 W m\textsuperscript{$-$2}) as the sole primary research and experimental target. Un-VRU'd fixed-roof specialty solvent storage tanks (\textit{D} = 10 m, \textit{U} = 4.0 W m\textsuperscript{$-$2} K\textsuperscript{$-$1}, predicted toluene breathing loss reductions of $-$48.0\% versus good white paint and $-$82.1\% versus aged grey, eroding to $-$10.9\% if biofouling lowers \textit{R}\textsubscript{solar} to 0.860) are included strictly as a supplementary computational case study \cite{chen2023tank,epa2020ap42}.
+
+No physical coupons, laboratory spectra, biofouling assays, or supplier quotations have been completed to date; all optical, wettability, and cooling thresholds cited herein represent proposed performance targets or computational predictions rather than achieved experimental results. To evaluate the proposed four-layer BESS coating formulation empirically, we outline a five-work-package (WP1--WP5) experimental programme spanning coupon fabrication, UV--Vis--NIR (0.3--2.5 $\mu$m) solar reflectance and FTIR (8--13 $\mu$m) spectral emittance characterisation, outdoor tropical thermal and scaled mini-BESS testing, accelerated weathering and wettability durability, and 28-day \textit{Chlorella}/\textit{Trentepohlia} biofouling resistance under prospective university faculty supervision within a 60-day core experimental schedule (90 days including calibration and reporting, subject to parallel instrument availability, host laboratory capacity, and formal supervisory approval).
+}\par\vspace{5pt}
+\noindent{\footnotesize\textbf{Keywords:} Passive daytime radiative cooling; Tropical humidity attenuation; Biofouling resistance; PFAS-free superhydrophobic coatings; Battery energy storage enclosures; EPA AP-42 VOC evaporative loss; Thermal envelope coupling}
+\par\vspace{6pt}\hrule\vspace{10pt}
+
+\section{Introduction}
+
+Utility-scale and commercial-and-industrial (C\&I) Battery Energy Storage Systems (BESS) are expanding rapidly across Southeast Asia to support solar intermittency management and grid peak shaving. Because outdoor lithium-ion BESS containers are typically constructed from corrugated steel enclosures exposed to intense year-round equatorial solar irradiance, external solar heat gain compounds internal electrochemical dissipation and elevates auxiliary heating, ventilation, and air conditioning (HVAC) parasitic loads (Fig. 1a). Under tropical climatic conditions in Malaysia and Singapore---characterised by ambient daytime temperatures of 30--34 $^\circ$C, relative humidity frequently exceeding 75--90\%, and precipitable water vapour (PWV) averaging approximately 41 mm---maintaining interior battery cell temperatures near 25 $^\circ$C imposes continuous thermal-management energy demand and accelerates thermal degradation risks \cite{han2020,han2022criteria}.
+
+
+Conventional solar-reflective coatings applied to industrial steel enclosures and above-ground storage tanks rely primarily on rutile titanium dioxide (TiO\textsubscript{2}) pigments in acrylic or polyurethane binders, achieving fresh solar reflectance (\textit{R}\textsubscript{solar}) values of approximately 0.80--0.83. Because TiO\textsubscript{2} absorbs ultraviolet radiation below 400 nm (bandgap \textit{E}\textsubscript{g} $\approx$ 3.0--3.2 eV), conventional white coatings undergo progressive photocatalytic binder chalking and rapid biological darkening under humid equatorial exposure, frequently degrading toward \textit{R}\textsubscript{solar} $\le$ 0.66--0.70 within months to a few years (Fig. 1c) \cite{li2021,asmone2020,sleiman2011}. Passive daytime radiative cooling (PDRC) offers a physically distinct thermal-management pathway by combining near-unity hemispherical solar reflection (0.3--2.5 $\mu$m) with strong long-wave infrared (LWIR) thermal emission across the 8--13 $\mu$m atmospheric transparency window, rejecting heat directly to outer space (3 K) without electricity consumption \cite{raman2014,zhai2017,mandal2018,li2021,chen2022}.
+
+
+Despite rapid laboratory progress in photonic multilayers, glass--polymer metamaterials, porous fluoropolymer coatings, and sintered ceramics \cite{raman2014,zhai2017,mandal2018,li2021,lin2023}, two practical barriers impede tropical industrial adoption. First, high-performing porous polymer PDRC coatings frequently employ fluorinated binders such as poly(vinylidene fluoride-co-hexafluoropropylene) [P(VdF-HFP)], raising persistent per- and polyfluoroalkyl substance (PFAS) lifecycle and regulatory concerns \cite{mandal2018,lohmann2020}. Second, equatorial outdoor surfaces routinely cool below the nocturnal dew point, accumulating 100--500 $\mu$m of condensation that sustains green and orange-brown sub-aerial algal biofilms (\textit{Chlorella} and \textit{Trentepohlia} spp.) unless mitigated without leachable heavy-metal biocides \cite{asmone2020,trosseille2021}. This research proposal establishes a pre-experimental computational baseline and a structured five-work-package laboratory investigation to evaluate a spray-applicable, PFAS-free, biofouling-resistant PDRC composite coating with \textbf{tropical outdoor BESS enclosures} as the sole primary research and experimental target. Uninsulated fixed-roof specialty volatile organic compound (VOC) storage tanks (Fig. 1b) are evaluated strictly as a \textbf{supplementary computational case study} to illustrate how reflectance degradation affects high-\textit{U} metallic assets \cite{chen2023tank,zhu2022,epa2020ap42}.
+
+
+\begin{figure}[htbp]
+\centering
+\begin{subfigure}[b]{0.32\textwidth}
+  \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{figures/p01_bess_container.jpg}
+  \caption*{(\textbf{a})}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.32\textwidth}
+  \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{figures/p01_chemical_tanks.jpg}
+  \caption*{(\textbf{b})}
+\end{subfigure}\hfill
+\begin{subfigure}[b]{0.32\textwidth}
+  \includegraphics[width=\linewidth,height=3.6cm,keepaspectratio]{figures/p01_tropical_biofouling.jpg}
+  \caption*{(\textbf{c})}
+\end{subfigure}
+\caption{\textbf{Target tropical metallic infrastructure and biological fouling context.} \textbf{a} Outdoor containerised Battery Energy Storage System (BESS) representing the primary high-\textit{U} steel enclosure target (Wikimedia Commons, Yan lance, 2026, CC0). \textbf{b} Above-ground industrial fixed-roof storage tanks representing the supplementary computational case study (Wikimedia Commons, Harald the Bard, 2023, CC BY-SA 4.0). \textbf{c} Exterior microalgal surface colonisation illustrating biological darkening that degrades solar reflectance on humid exposed coatings (Wikimedia Commons, W.carter, 2007, CC BY-SA 4.0).}
+\label{fig:fig1}
+\end{figure}
+
+
+\section{Problem Statement}
+
+Translating passive daytime radiative cooling from dry mid-latitude test sites to equatorial Malaysia and Singapore encounters five coupled scientific and engineering gaps that have not been resolved simultaneously in a single spray-applicable, non-fluorinated coating system:
+
+
+\begin{enumerate}
+  \item \textbf{Atmospheric Water-Vapour Attenuation:} High equatorial precipitable water vapour (PWV $\approx$ 41 mm; 5,119.4 atm$\cdot$cm) narrows the 8--13 $\mu$m atmospheric transparency window and elevates effective downward sky emissivity from \textasciitilde{}0.720 in arid climates to \textasciitilde{}0.887 in Singapore \cite{nwaji2025,han2020,han2022criteria}. Consequently, sub-ambient daytime cooling power declines steeply, imposing a strict optical requirement of \textit{R}\textsubscript{solar} > 0.970 and $\varepsilon$\textsubscript{8--13} > 0.80 under midday tropical irradiance \cite{han2022criteria,han2022coating}.
+  \item \textbf{Solar Absorption and Parasitic Convective Sensitivity:} At peak midday solar irradiance (\textit{G} = 1,000 W m\textsuperscript{$-$2}), every 0.050 decline in \textit{R}\textsubscript{solar} introduces +50 W m\textsuperscript{$-$2} of parasitic solar heat gain---exceeding the entire clear-sky equatorial net radiative cooling budget (\textasciitilde{}35.4 W m\textsuperscript{$-$2}) and flipping a radiative cooler into a net daytime heater. Simultaneously, ambient wind convection (\textit{h}\textsubscript{c} = 6--12 W m\textsuperscript{$-$2} K\textsuperscript{$-$1}) dampens achievable sub-ambient temperature depression.
+  \item \textbf{Nocturnal Dew Condensation and Equatorial Biofouling:} High-emissivity surfaces cool below the ambient dew point at night, precipitating 100--500 $\mu$m of condensation \cite{trosseille2021}. Open surface pores can become waterlogged---reducing the solid--void refractive-index contrast from $\Delta$\textit{n}\textsubscript{air} $\approx$ 0.50 to $\Delta$\textit{n}\textsubscript{water} $\approx$ 0.17---while persistent surface moisture accelerates \textit{Trentepohlia} and \textit{Chlorella} biofilm growth \cite{asmone2020}. Accelerated weathering studies on non-fluorinated polyolefin bilayers indicate that modest reflectance degradation (e.g., from 0.941 toward 0.860--0.830) eliminates net cooling capacity \cite{nie2026}.
+  \item \textbf{PFAS and Leachable Biocide Regulatory Constraints:} Achieving water repellency and high porosity with fluorinated polymers conflicts with tightening global PFAS restrictions and lifecycle persistence concerns \cite{lohmann2020}, whereas conventional copper, zinc pyrithione, or isothiazolinone anti-algal additives pose stormwater runoff risks in urbanised catchments such as Singapore and Peninsular Malaysia.
+  \item \textbf{Thermal Envelope Coupling and Spray-Deposition Feasibility:} Coupled heat-transfer modelling indicates that low-\textit{U} insulated building roofs limit heat-flux transfer from exterior radiative cooling to indoor chillers \cite{zingre2015,tong2014}. Conversely, high-\textit{U} corrugated steel BESS enclosures and fixed-roof tanks offer strong thermal coupling but require sprayable coatings capable of retaining porous optical structure when applied at 70--95\% ambient relative humidity, without peeling at ribs or seams and with marine corrosion primer protection.
+\end{enumerate}
+
+\section{Literature Review}
+
+\subsection{Evolution of Daytime Radiative Cooling and Tropical Constraints}
+
+Modern daytime sub-ambient radiative cooling was first demonstrated experimentally by Raman et al. using a seven-layer HfO\textsubscript{2}/SiO\textsubscript{2} photonic stack on silver, achieving 4.9 $^\circ$C cooling below ambient air under direct California sunlight \cite{raman2014}. Subsequent research prioritised scalable fabrication: Zhai et al. developed a roll-to-roll silica-microsphere polymethylpentene hybrid metamaterial delivering 93 W m\textsuperscript{$-$2} midday cooling power \cite{zhai2017}, while Mandal et al. introduced phase-inversion hierarchically porous P(VdF-HFP) polymer coatings achieving \textit{R}\textsubscript{solar} = 0.960, $\varepsilon$ = 0.97, and 96 W m\textsuperscript{$-$2} without metallic back-reflectors \cite{mandal2018}. To eliminate both silver mirrors and UV-absorbing TiO\textsubscript{2}, Li et al. formulated ultrawhite BaSO\textsubscript{4} acrylic paints reaching \textit{R}\textsubscript{solar} = 0.981 and 117 W m\textsuperscript{$-$2} cooling power in Indiana, albeit at a mechanically fragile 60 vol\% pigment volume concentration \cite{li2021}. More recently, Lin et al. sintered a hierarchically porous $\alpha$-Al\textsubscript{2}O\textsubscript{3} radiative cooling ceramic reaching \textit{R}\textsubscript{solar} = 0.996 with strong weatherability \cite{lin2023}, and Chen et al. systematically reviewed spectral design trade-offs across paints, films, and ceramics \cite{chen2022}.
+
+
+When evaluated in equatorial Southeast Asia, however, atmospheric humidity markedly alters design thresholds. Han et al. showed that conventional polymeric radiative coolers fail to achieve daytime sub-ambient cooling in Singapore \cite{han2020}, and subsequently derived via radiative transfer modelling and rooftop validation that overcoming \textasciitilde{}41 mm PWV requires \textit{R}\textsubscript{solar} > 0.970 and $\varepsilon$\textsubscript{8--13} > 0.80, yielding roughly 2 $^\circ$C daytime sub-ambient cooling on clean BaSO\textsubscript{4}--P(VdF-HFP) test coupons \cite{han2022criteria,han2022coating}. Seasonal radiative simulations by Nwaji et al. similarly confirm strong humid-season suppression of net cooling power \cite{nwaji2025}. Regarding long-term outdoor durability, Sleiman et al. documented substantial solar reflectance losses from environmental soiling on roofing membranes \cite{sleiman2011}, Asmone and Chew quantified rapid biological facade darkening in Singapore's tropical climate \cite{asmone2020}, and Nie et al. (2026) evaluated multiscale PFAS-free polyolefin bilayer composites starting at \textit{R}\textsubscript{solar} = 0.941 with reported accelerated-weathering drops to 0.860 (2,800 h) and 0.830 (5,600 h) (intermediate aging values noted from secondary press summary pending full-text inspection) \cite{nie2026}.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/p01_zhu2022_fig1.jpg}
+\caption{\textbf{Peer-reviewed thermal-coupling framework for passive radiative cooling of actively temperature-regulated enclosures.} Reproduced under CC BY 4.0 from Y. Zhu et al., \textit{Light: Science \& Applications} \textbf{11}, 122 (2022) \cite{zhu2022}. \textbf{a, b} Coupled thermal network linking external solar absorption, atmospheric radiative exchange, and internal cooling demand; \textbf{c, d} spectral solar reflectance (0.3--2.5 $\mu$m) and LWIR emittance (8--13 $\mu$m) targets; \textbf{e, f} outer skin temperature and inward heat-load reductions across solar irradiance regimes.}
+\label{fig:fig2}
+\end{figure}
+
+
+\subsection{Enclosure Precedents, Existing Technologies, and Open Research Gaps}
+
+Building-envelope studies in Singapore demonstrate why substrate thermal transmittance governs practical energy savings: Zingre et al. and Tong et al. established that uncoupled roof thermal transfer calculations substantially overestimate cool-roof chiller savings when concrete or insulated roof assemblies decouple the exterior surface from interior spaces \cite{zingre2015,tong2014}. Furthermore, Singapore's Housing \& Development Board (HDB) Green Towns Programme is already executing a municipal cool-coatings rollout across public housing estates by 2030 \cite{hdb2025}, while green-finance materiality frameworks such as the Monetary Authority of Singapore (MAS) Sustainable Loan Grant Scheme and parametric risk guides require verifiable, material asset-level savings \cite{mas2025,swissre2024}.
+
+
+In contrast, recent peer-reviewed hardware studies demonstrate substantially stronger thermal coupling on metallic enclosures and storage tanks. Zhu et al. formalised the coupled energy balance for actively regulated enclosures (Fig. 2) \cite{zhu2022}, Du et al. (2025) reported 63\% cooling-load reduction on wrapped small outdoor electronics enclosures \cite{du2025}, and Chen et al. (2023) measured 54.1\% evaporative loss reduction versus white paint (81.4\% versus bare steel) on fixed-roof chemical storage tanks in Hong Kong \cite{chen2023tank}. Table 1 summarises existing commercial and literature benchmarks alongside the open technical gaps motivating this study.
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Comparative synthesis of published radiative cooling architectures, commercialised systems, and industrial baseline coatings relevant to tropical outdoor enclosures.}
+\label{tab:t1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{System / Reference} & \textbf{Material \& Reported Optical Metrics} & \textbf{Primary Application} & \textbf{Identified Tropical \& Hardware Limitations} \\
+\midrule
+Porous P(VdF-HFP) \cite{mandal2018,han2022coating} & Fluoropolymer phase-inversion film (\textit{R} = 0.960--0.97+; $\varepsilon$ = 0.97) & Research coupons; tropical rooftop demos & Relies on fluorinated polymer (PFAS concern \cite{lohmann2020}); open pores susceptible to dew waterlogging. \\
+Ultrawhite BaSO\textsubscript{4} Paint \cite{li2021} & BaSO\textsubscript{4}--acrylic paint (\textit{R} = 0.981; $\varepsilon$ = 0.95; 60 vol\% PVC) & Dry-climate test panels & High PVC yields brittle films; unvalidated under tropical \textit{Trentepohlia}/\textit{Chlorella} biofouling. \\
+Porous $\alpha$-Al\textsubscript{2}O\textsubscript{3} Ceramic / i2Cool \cite{lin2023,chen2023tank} & Sintered ceramic tile (\textit{R} = 0.996) \& liquid PDRC paint (nominal \textit{R} = 0.970, $\varepsilon$ = 0.94) & Roofs and chemical storage tanks (HK, SG) & Rigid tiles unsuitable for corrugated/riveted BESS steel; vendor field durability claims lack independent equatorial verification; strong tank-application IP presence \cite{chen2023tank}. \\
+Multi-Layer Film (SPACECOOL) & Laminated optical film (nominal \textit{R} $\ge$ 0.950, $\varepsilon$ $\ge$ 0.92) & Outdoor electrical \& telecom cabinets & At \textit{R} = 0.950, Singapore midday net cooling is +1.4 W m\textsuperscript{$-$2} (negligible fouling margin); adhesive films risk edge delamination on ribbed steel. \\
+PFAS-Free Polyolefin Bilayer \cite{nie2026} & Multiscale polyolefin composite (\textit{R} = 0.941 fresh; 0.860--0.830 aged\textdagger{}) & Cool building roofs & Fresh reflectance below Singapore's 0.970 threshold \cite{han2022criteria}; weathering loss flips surface into net daytime heating. \\
+Marine White Paint (Baseline) \cite{asmone2020,chen2023tank} & TiO\textsubscript{2}-pigmented polyurethane/acrylic (\textit{R} = 0.80--0.83 fresh; 0.66 aged) & Standard BESS \& chemical tank coating & UV chalking (<400 nm) and tropical algal biofilms depress reflectance, raising tank breathing losses by +65.1\%. \\
+HDB Cool Coatings \cite{hdb2025} & Commercial solar-reflective facade/roof paints (\textasciitilde{}130-block pilot) & Singapore public housing (2030 rollout) & Municipal residential roof market addressed by public programme; not formulated for high-\textit{U} industrial metallic hardware. \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\raggedright \textdagger{}Intermediate 2,800 h (0.860) and 5,600 h (0.830) values for Nie et al. (2026) \cite{nie2026} are referenced via secondary press release (EurekAlert 1143626) pending full-text review. Commercial vendor marketing claims lacking independent equatorial measurement and verification are excluded from our computational model.}
+\end{table}
+
+
+\section{Research Objectives and Research Questions}
+
+The overarching scientific objective of this proposal is to determine whether a spray-applicable, PFAS-free, non-biocidal multi-layer composite coating can achieve and sustain proposed daytime radiative cooling performance targets (\textit{R}\textsubscript{solar} $\ge$ 0.970, $\varepsilon$\textsubscript{8--13} $\ge$ 0.90) sufficient to measurably reduce thermal loads on outdoor metallic BESS enclosures under equatorial Malaysian and Singaporean conditions. All optical, wettability, and biofouling benchmarks below are \textbf{proposed performance targets} to be tested empirically rather than achieved properties. Six specific Research Objectives (RO1--RO6) and corresponding Research Questions (RQ1--RQ6) structure the investigation (Table 2).
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Mapping of Research Objectives (RO1--RO6) to Research Questions (RQ1--RQ6) and planned computational or experimental verification pathways.}
+\label{tab:t2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{ID} & \textbf{Research Objective} & \textbf{Corresponding Research Question} & \textbf{Verification Method} \\
+\midrule
+RO1 / RQ1 & Quantify equatorial humidity attenuation and solar-reflectance degradation thresholds across tropical envelopes. & What minimum \textit{R}\textsubscript{solar} and $\varepsilon$\textsubscript{8--13} sustain positive daytime cooling under \textasciitilde{}41 mm PWV, and how does substrate \textit{U}-value govern energy savings? & Completed Python spectral-radiative \& coupled conduction model (\texttt{calc\_p03\_pdrc\_cooling.py}). \\
+RO2 / RQ2 & Formulate a sprayable, PFAS-free, surface-TiO\textsubscript{2}-free porous BaSO\textsubscript{4}/SiO\textsubscript{2}/\textit{h}-BN composite over marine epoxy primer for BESS steel. & Can a non-fluorinated siloxane/polyolefin binder achieve crack-free film continuity and porous Mie scattering via drawdown and high-RH spraying? & Proposed WP1 coupon synthesis, DFT measurement, ASTM D3359 adhesion \& optional SEM. \\
+RO3 / RQ3 & Characterise broadband solar reflectance (0.3--2.5 $\mu$m) and 8--13 $\mu$m spectral emittance across independent batches. & Can the proposed PFAS-free composite reproducibly reach the proposed targets of \textit{R}\textsubscript{solar} $\ge$ 0.970, \textit{R}\textsubscript{300--400} $\ge$ 0.90, and $\varepsilon$\textsubscript{8--13} $\ge$ 0.90 across $\ge$ 3 batches? & Proposed WP2 UV--Vis--NIR integrating sphere (ASTM E903) and FTIR 8--13 $\mu$m spectral emittance characterisation. \\
+RO4 / RQ4 & Evaluate proposed physical Cassie--Baxter anti-fouling and UV-condensation durability without leachable biocides. & Can a siloxane/nano-SiO\textsubscript{2} topcoat meet the proposed retention targets of WCA $\ge$ 140$^\circ$, biofilm coverage < 5\%, and $\Delta$\textit{R}\textsubscript{solar} $\le$ 0.020 after 28-day algal exposure and QUV weathering? & Proposed WP4 goniometry \& ASTM G154 QUV; WP5 28-day \textit{Chlorella}/\textit{Trentepohlia} assay. \\
+RO5 / RQ5 & Validate outdoor tropical cooling and scaled mini-BESS thermal load reductions against model predictions. & What sub-ambient skin cooling ($\Delta$\textit{T}\textsubscript{sub}) and interior cavity drop ($\Delta$\textit{T}\textsubscript{in}) occur on a 5 W heated mini-BESS box compared to commercial white and grey paints? & Proposed WP3 14-day instrumented rooftop rack \& mini-BESS enclosure (optional CR-10 evaporative check). \\
+RO6 / RQ6 & Establish realistic environmental, fire-safety, and preliminary unit-economic boundaries for BESS translation (with supplementary VOC tank comparison). & Under what OEM cost envelopes do tropical BESS enclosures achieve viable paybacks, and how do supplementary VOC tank economics compare? & Model calibration (Days 61--90), EHS/code scoping \& structured industry discovery interviews. \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\raggedright RO1 is established at the computational baseline stage; RO2--RO6 test proposed performance targets empirically through WP1--WP5 (primary experimental focus: BESS enclosures).}
+\end{table}
+
+
+\section{Proposed Material Formulation and Coating Architecture}
+
+To resolve the coupled optical, anti-fouling, corrosion, and PFAS-exclusion constraints identified in Section 2, we propose a four-layer spray-applicable composite coating architecture (Fig. 3a). This formulation is presently at the pre-experimental design stage; exact mass ratios, dispersant loadings, and curing profiles are explicitly designated as parameters to be determined (TBD) during WP1 laboratory screening:
+
+
+\begin{enumerate}
+  \item \textbf{Layer 1 --- PFAS-Free Superhydrophobic Anti-Algal Topcoat (\textasciitilde{}20--40 $\mu$m):} A proposed non-fluorinated siloxane/polyolefin network incorporating hydrophobic fumed nano-SiO\textsubscript{2} designed to test Cassie--Baxter micro/nano-roughness (proposed performance targets: static water contact angle WCA $\ge$ 150$^\circ$, roll-off angle < 10$^\circ$), aiming to promote rapid nocturnal dew shedding and inhibit microalgal spore attachment without copper, zinc pyrithione, or isothiazolinone biocides. Anti-biofouling efficacy has not yet been demonstrated experimentally and will be evaluated in WP4--WP5.
+  \item \textbf{Layer 2 --- Hierarchically Porous Wide-Bandgap Reflector (\textasciitilde{}200--300 $\mu$m):} Multi-scale scattering pores and wide-bandgap inorganic pigments---barium sulphate (BaSO\textsubscript{4}), amorphous silica (SiO\textsubscript{2}), and hexagonal boron nitride (\textit{h}-BN), all possessing electronic bandgaps \textit{E}\textsubscript{g} > 5 eV across a multimodal particle/pore span of 0.2--5 $\mu$m---excluding surface TiO\textsubscript{2} to suppress near-UV (<400 nm) absorption and photocatalytic chalking while targeting \textit{R}\textsubscript{solar} $\ge$ 0.970 \cite{li2021}.
+  \item \textbf{Layer 3 --- Co-Located 8--13 $\mu$m Phonon-Polariton Emitter:} Intrinsic vibrational modes of SO\textsubscript{4}\textsuperscript{2$-$} (\textasciitilde{}9.2 $\mu$m), Si--O--Si (\textasciitilde{}9--10 $\mu$m), and B--N (\textasciitilde{}7.3 and 12.8 $\mu$m) embedded within the Layer 2 inorganic/polymer composite to achieve broadband atmospheric-window emittance $\varepsilon$\textsubscript{8--13} $\ge$ 0.90--0.95 \cite{mandal2018,li2021,chen2022}.
+  \item \textbf{Layer 4 --- ISO 12944 C4/C5M Marine Barrier Primer (\textasciitilde{}80--120 $\mu$m):} Commercial zinc-phosphate epoxy barrier primer isolating outdoor carbon-steel BESS and tank substrates from under-film corrosion induced by nocturnal sub-dew-point condensation \cite{trosseille2021}.
+\end{enumerate}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_p01_nature_mechanism.pdf}
+\caption{\textbf{Proposed four-layer PFAS-free PDRC coating architecture and substrate thermal-coupling scoping logic.} \textbf{a} Coupled solar reflection (0.3--2.5 $\mu$m), LWIR atmospheric-window emission (8--13 $\mu$m), equatorial boundary-layer attenuation (PWV $\approx$ 41 mm; downward \textit{P}\textsubscript{atm} $\approx$ 402 W m\textsuperscript{$-$2}), and biofouling degradation boundary across the four proposed functional layers. \textbf{b} Physical heat-transfer contrast between a low-\textit{U} insulated commercial roof (\textit{U} = 0.5 W m\textsuperscript{$-$2} K\textsuperscript{$-$1}) and high-\textit{U} outdoor BESS enclosures and fixed-roof specialty VOC storage tanks. Conceptual pre-experimental architecture; radiative and conduction relations are computed numerically, whereas PFAS-free anti-algal retention remains a hypothesis for WP4--WP5 testing.}
+\label{fig:fig3}
+\end{figure}
+
+
+Five coupled physical and biological mechanisms (M1--M5) link coating microstructure to tropical hardware performance (Table 3). Notably, near ambient temperature under humid equatorial skies, broadband thermal emitters ($\varepsilon$ = 0.95 across 2.5--50 $\mu$m) slightly outperform strictly selective 8--13 $\mu$m emitters when \textit{T}\textsubscript{s} $\ge$ \textit{T}\textsubscript{amb} because additional emission outside the primary window aids heat rejection whenever solar or internal loads elevate skin temperature above ambient air \cite{han2022criteria}. Table 4 documents the proposed material roles, preliminary thickness ranges, and explicitly unoptimised formulation parameters requiring empirical determination in WP1.
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Five-mechanism causal chain (M1--M5) linking published physical benchmarks to remaining tropical hardware transferability gaps.}
+\label{tab:t3}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{ID} & \textbf{Governing Physics / Active Species} & \textbf{Published Benchmark} & \textbf{Ref.} & \textbf{Remaining Transferability Gap} \\
+\midrule
+M1 & BaSO\textsubscript{4}, SiO\textsubscript{2}, \textit{h}-BN (\textit{E}\textsubscript{g} > 5 eV); multimodal Mie backscattering \& UV exclusion & \textit{R} = 0.976--0.981; 117 W m\textsuperscript{$-$2} (Indiana) & \cite{li2021} & Mechanical flexibility \& crack-free spray deposition below 60 vol\% PVC untested. \\
+M2 & SO\textsubscript{4}\textsuperscript{2$-$}, Si--O--Si, B--N phonon-polariton modes (8--13 $\mu$m LWIR emission) & $\varepsilon$ = 0.95--0.97; 93--96 W m\textsuperscript{$-$2} (AZ / NYC) & \cite{zhai2017,mandal2018} & Must maintain $\varepsilon$ $\ge$ 0.90 without Ag reflectors or fluorinated P(VdF-HFP) binders. \\
+M3 & Equatorial PWV (\textasciitilde{}41 mm) atmospheric window attenuation \& sky counter-radiation & SG cutoff \textit{R} > 0.970, $\varepsilon$ > 0.80 (\textasciitilde{}2 $^\circ$C sub-amb.) & \cite{nwaji2025,han2022criteria,han2022coating} & Published NTU outdoor trials evaluated clean short-term fluorinated coupons only. \\
+M4 & Nocturnal sub-dew condensation (100--500 $\mu$m) \& \textit{Trentepohlia}/\textit{Chlorella} biofilms & Rapid tropical darkening; polyolefin aging 0.941 $\rightarrow$ 0.830--0.860\textdagger{} & \cite{nie2026,asmone2020,trosseille2021} & Horizontal container roofs retain dew longer than vertical building facades. \\
+M5 & Cassie--Baxter siloxane/nano-SiO\textsubscript{2} shedding + high-\textit{U} steel thermal coupling & $-$54.1\% HK tank VOC; $-$63\% small electronics box cooling & \cite{zingre2015,chen2023tank,du2025} & No empirical team WCA $\ge$ 140$^\circ$ retention data; internal BESS \textit{I}\textsuperscript{2}\textit{R} split unmeasured. \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\raggedright \textdagger{}Secondary press aging metrics for Nie et al. (2026) \cite{nie2026} flagged for full-text confirmation.}
+\end{table}
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Proposed four-layer formulation components, preliminary thickness targets, and unoptimised parameters designated as TBD for WP1 experimental screening.}
+\label{tab:t4}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Layer} & \textbf{Proposed Constituents} & \textbf{Target DFT ($\mu$m)} & \textbf{Functional Target} & \textbf{Parameters Requiring WP1 Optimisation} \\
+\midrule
+Layer 1: Anti-Algal Topcoat & Non-fluorinated siloxane/polyolefin resin + hydrophobic fumed nano-SiO\textsubscript{2} & 20--40 & WCA $\ge$ 150$^\circ$; roll-off < 10$^\circ$; optically transparent in 0.3--2.5 $\mu$m \& 8--13 $\mu$m & TBD: nano-SiO\textsubscript{2} wt\%, siloxane crosslink ratio, spray viscosity, cure schedule. \\
+Layer 2--3: Porous Reflector \& Emitter & BaSO\textsubscript{4} + amorphous SiO\textsubscript{2} + \textit{h}-BN in PFAS-free siloxane/acrylic-polyolefin binder; pore-former/solvent & 200--300 & \textit{R}\textsubscript{solar} $\ge$ 0.970; \textit{R}\textsubscript{300--400} $\ge$ 0.90; $\varepsilon$\textsubscript{8--13} $\ge$ 0.90; $\ge$ 60--75 wt\% inorganic & TBD: pigment mass ratios, total PVC (vol\%), solvent-to-nonsolvent pore induction, high-RH spray drying window. \\
+Layer 4: Corrosion Primer & Commercial ISO 12944 C4/C5M zinc-phosphate epoxy barrier primer & 80--120 & Steel corrosion isolation under nocturnal dew; ASTM D3359 $\ge$ 4B intercoat adhesion & TBD: surface profile prep and recoat interval between epoxy primer and Layer 2. \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\raggedright All TBD parameters will be finalised experimentally during WP1 in consultation with the supervising polymer/materials laboratory.}
+\end{table}
+
+
+\section{Computational Methodology and Engineering Modelling}
+
+Prior to laboratory synthesis, all spectral radiative transfer, coupled thermal-envelope conduction, 40-ft BESS HVAC cooling, and EPA AP-42 fixed-roof storage tank evaporative models were implemented in a self-contained, deterministic Python script (\texttt{calc\_p03\_pdrc\_cooling.py}, archived verbatim in the supplementary reproducibility package; the legacy filename prefix \texttt{p03} is retained strictly for checksum traceability). The code depends exclusively on \texttt{numpy} and \texttt{scipy.optimize.brentq} with zero external network calls or hardcoded paths, producing structured numerical outputs in \texttt{p03\_results\_summary.json}.
+
+
+Thermal infrared radiative fluxes are integrated numerically across a 2,000-point wavelength grid spanning 2.5--50.0 $\mu$m (capturing 97.03\% of 305.15 K blackbody thermal emission) and a 90-point polar angle hemispherical grid (0 to $\pi$/2), while incident solar absorption is evaluated over the AM1.5G 0.3--2.5 $\mu$m band via \textit{R}\textsubscript{solar}. Atmospheric zenith transmittance $\tau$\textsubscript{z}($\lambda$) uses a piecewise-smooth analytical spectral model incorporating the 8--13 $\mu$m primary window (with a 9.6 $\mu$m O\textsubscript{3} absorption notch) and the 16.5--21.5 $\mu$m secondary window, calibrated to MODTRAN Tropical (5,119.4 atm$\cdot$cm; PWV $\approx$ 41 mm; $\varepsilon$\textsubscript{sky,eff} = 0.887) versus dry continental clear-sky profiles (PWV $\approx$ 10 mm; $\varepsilon$\textsubscript{sky,eff} = 0.720) \cite{nwaji2025,han2022criteria}. Three operating sky regimes are modelled: dry desert clear sky (\textit{G} = 1,000 W m\textsuperscript{$-$2}), Singapore clear sky (\textit{T}\textsubscript{amb} = 32 $^\circ$C, \textit{G} = 1,000 W m\textsuperscript{$-$2}), and Singapore 35\% partly cloudy sky (\textit{G} = 750 W m\textsuperscript{$-$2}). Governing radiative, solar, conductive, and surface equilibrium equations are defined in Eqs. (1)--(4):
+
+
+\begin{equation}
+  P_{\mathrm{net}}(T_s) = P_{\mathrm{rad}}(T_s) - P_{\mathrm{atm}}(T_{\mathrm{amb}}) - P_{\mathrm{solar}}(R_{\mathrm{solar}}) - P_{\mathrm{conv}}(T_s, T_{\mathrm{amb}})
+  \label{eq:eq1}
+\end{equation}
+\noindent where \textit{P}\textsubscript{net} is net daytime radiative cooling power (W m\textsuperscript{$-$2}); \textit{P}\textsubscript{rad}(\textit{T}\textsubscript{s}) is hemispherical thermal emission integrated over surface emissivity $\varepsilon$($\lambda$) across 2.5--50.0 $\mu$m; \textit{P}\textsubscript{atm}(\textit{T}\textsubscript{amb}) is absorbed downward atmospheric radiation (effective clear-sky emissivity $\varepsilon$\textsubscript{sky,eff} = 0.887 in Singapore versus 0.720 in dry continental air); \textit{P}\textsubscript{solar} is absorbed solar irradiance; and \textit{P}\textsubscript{conv} = \textit{h}\textsubscript{c}(\textit{T}\textsubscript{amb} $-$ \textit{T}\textsubscript{s}) is parasitic convective heat gain (\textit{h}\textsubscript{c} = 6--12 W m\textsuperscript{$-$2} K\textsuperscript{$-$1}).
+
+
+\begin{equation}
+  P_{\mathrm{solar}}(R_{\mathrm{solar}}) = \left(1 - R_{\mathrm{solar}}\right) G_{\mathrm{solar}}
+  \label{eq:eq2}
+\end{equation}
+\noindent where \textit{R}\textsubscript{solar} is the AM1.5G solar-weighted hemispherical reflectance across 0.3--2.5 $\mu$m (dimensionless) and \textit{G}\textsubscript{solar} is incident global solar irradiance (1,000 W m\textsuperscript{$-$2} midday clear-sky peak; 450 W m\textsuperscript{$-$2} Singapore annual daytime mean; 650 W m\textsuperscript{$-$2} clear-sky upper-bound sensitivity). Every 0.050 decline in \textit{R}\textsubscript{solar} adds +50 W m\textsuperscript{$-$2} of parasitic solar heating at peak midday irradiance.
+
+
+\begin{equation}
+  q_{\mathrm{in}} = U \left(T_s - T_{\mathrm{in}}\right), \qquad E_{\mathrm{saved}} = \frac{\Delta q_{\mathrm{in}}\, A\, t_{\mathrm{day}}}{\mathrm{COP}}
+  \label{eq:eq3}
+\end{equation}
+\noindent where \textit{q}\textsubscript{in} is inward conductive heat flux into the conditioned enclosure (W m\textsuperscript{$-$2}); \textit{U} is the overall assembly heat-transfer coefficient (0.5 W m\textsuperscript{$-$2} K\textsuperscript{$-$1} for an insulated commercial roof, 1.2 W m\textsuperscript{$-$2} K\textsuperscript{$-$1} for a 40-ft BESS steel enclosure, and 4.0 W m\textsuperscript{$-$2} K\textsuperscript{$-$1} for an uninsulated storage tank); \textit{T}\textsubscript{in} is the interior setpoint (24 $^\circ$C building; 25 $^\circ$C BESS); \textit{A} is coated surface area (m\textsuperscript{2}); \textit{t}\textsubscript{day} = 3,650 h yr\textsuperscript{$-$1}; and COP is the cooling system coefficient of performance (4.0 building chiller; 3.0 BESS HVAC).
+
+
+\begin{equation}
+  h_{\mathrm{conv}}(T_s - T_{\mathrm{amb}}) + U(T_s - T_{\mathrm{in}}) = (1 - R_{\mathrm{solar}})G_{\mathrm{solar}} - \left[P_{\mathrm{rad}}(T_s) - P_{\mathrm{atm}}(T_{\mathrm{amb}})\right]
+  \label{eq:eq4}
+\end{equation}
+\noindent solved numerically via Brent's root-finding method (\texttt{scipy.optimize.brentq}) for the steady-state outer skin temperature \textit{T}\textsubscript{s} (K). This coupled surface energy balance captures the thermal resistance decoupling of low-\textit{U} insulated roofs reported by Zingre et al. and Tong et al. under tropical solar loading \cite{zingre2015,tong2014}.
+
+
+\textbf{Supplementary Computational Case Study (EPA AP-42 Supplementary Modelling Methodology).} To quantify biofouling sensitivity on a second uninsulated metallic geometry without expanding primary laboratory scope beyond BESS enclosures, an uninsulated fixed-roof cylindrical chemical storage tank (\textit{D} = 10 m, \textit{H} = 7.5 m, sun-exposed surface \textit{A} = 314.2 m\textsuperscript{2}, vapour-space outage \textit{H}\textsubscript{VO} = 3.0 m, \textit{U} = 4.0 W m\textsuperscript{$-$2} K\textsuperscript{$-$1}, without internal floating roof or vapour recovery unit) is modelled computationally via U.S. EPA AP-42 Chapter 7.1 \cite{epa2020ap42} coupled to NIST Antoine vapour-pressure correlations for toluene and \textit{n}-hexane, paired with Scope 2 avoided electricity emissions under Singapore's EMA 2025 grid factor (Eqs. 5--6):
+
+
+\begin{equation}
+  L_S = 365\, V_V\, W_V\, K_E\, K_S, \qquad K_E = \frac{\Delta T_V}{T_{LA}} + \frac{\Delta P_V - \Delta P_B}{P_A - P_{VA}}
+  \label{eq:eq5}
+\end{equation}
+\noindent representing the U.S. EPA AP-42 Chapter 7.1 standing evaporative loss formulation for fixed-roof vertical tanks \cite{epa2020ap42}: \textit{L}\textsubscript{S} is annual breathing loss (kg yr\textsuperscript{$-$1}); \textit{V}\textsubscript{V} is vapour-space volume ($\pi$\textit{D}\textsuperscript{2}\textit{H}\textsubscript{VO}/4 for \textit{D} = 10 m and \textit{H}\textsubscript{VO} = 3.0 m); \textit{W}\textsubscript{V} is stock vapour density (kg m\textsuperscript{$-$3}); \textit{K}\textsubscript{E} is the daily vapour-space expansion factor; \textit{K}\textsubscript{S} is the vented vapour saturation factor; $\Delta$\textit{T}\textsubscript{V} and $\Delta$\textit{P}\textsubscript{V} are diurnal vapour temperature (K) and pressure swings (kPa); $\Delta$\textit{P}\textsubscript{B} is the breather-vent pressure setting; and \textit{P}\textsubscript{A} = 101.325 kPa is atmospheric pressure.
+
+
+\begin{equation}
+  \log_{10} P_{\mathrm{vap}}(T) = A_{\mathrm{ant}} - \frac{B_{\mathrm{ant}}}{T + C_{\mathrm{ant}}}, \qquad \Delta C_{\mathrm{CO_2}} = E_{\mathrm{saved}} \cdot \mathrm{GEF}_{\mathrm{OM}}
+  \label{eq:eq6}
+\end{equation}
+\noindent combining NIST Antoine saturation vapour-pressure correlations \textit{P}\textsubscript{vap}(\textit{T}) for toluene and \textit{n}-hexane with Scope 2 avoided electricity emissions $\Delta$\textit{C}\textsubscript{CO2} (t CO\textsubscript{2} yr\textsuperscript{$-$1}) using Singapore's Energy Market Authority (EMA) 2025 Operating Margin Grid Emission Factor GEF\textsubscript{OM} = 0.404 kg CO\textsubscript{2} kWh\textsuperscript{$-$1} \cite{ema2025}.
+
+
+\textbf{Physical Scoping Rationale and Model Boundaries.} Annualised electricity savings adopt Singapore's annual daytime mean irradiance \textit{G}\textsubscript{avg} = 450 W m\textsuperscript{$-$2} over 3,650 h yr\textsuperscript{$-$1} alongside a 650 W m\textsuperscript{$-$2} clear-sky upper-bound sensitivity, evaluated at a baseline commercial tariff of SGD 0.2400 kWh\textsuperscript{$-$1} (USD 0.1805 kWh\textsuperscript{$-$1} at 1.33 SGD USD\textsuperscript{$-$1}) and SP Group's Q4 2026 regulated tariff of SGD 0.2859 kWh\textsuperscript{$-$1} \cite{spgroup2026}. Coupled envelope modelling demonstrates why this research targets metallic enclosures rather than insulated commercial roofs: on a 10,000 m\textsuperscript{2} insulated Singapore roof (\textit{U} = 0.5 W m\textsuperscript{$-$2} K\textsuperscript{$-$1}, COP = 4.0), lowering exterior roof-skin temperature by 4.4 $^\circ$C versus good white paint reduces inward heat flux by only $\Delta$\textit{q}\textsubscript{in} = 2.22 W m\textsuperscript{$-$2}, saving 20,232 kWh yr\textsuperscript{$-$1} (8.17 t CO\textsubscript{2} yr\textsuperscript{$-$1}; 37.1-year simple payback at SGD 0.2400 kWh\textsuperscript{$-$1}, or 31.1 years at SGD 0.2859 kWh\textsuperscript{$-$1})---an 11.3-fold reduction relative to an uncoupled 228,125 kWh yr\textsuperscript{$-$1} (92.2 t CO\textsubscript{2} yr\textsuperscript{$-$1}) estimate (Fig. 4c; full \textit{U} = 0.3--3.0 sensitivity in Appendix A). For the primary 40-ft BESS enclosure (\textit{A} = 75 m\textsuperscript{2}, \textit{U} = 1.2 W m\textsuperscript{$-$2} K\textsuperscript{$-$1}, COP = 3.0, \textit{T}\textsubscript{in} = 25 $^\circ$C), the model quantifies external solar-thermal heat ingress but explicitly excludes internal electrochemical \textit{I}\textsuperscript{2}\textit{R} battery cycling heat, which depends on C-rate duty cycles and will be examined experimentally in WP3 and via OEM consultation.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.98\textwidth]{figures/fig_p01_nature_cliff_envelope.pdf}
+\caption{\textbf{Computational predictions of equatorial humidity attenuation, 2D optical feasibility, envelope decoupling, and 40-ft BESS cooling savings.} \textbf{a} Hemispherical spectral radiative exchange across 2.5--30 $\mu$m contrasting dry desert (107.4 W m\textsuperscript{$-$2}) against Singapore clear sky (35.4 W m\textsuperscript{$-$2}) at \textit{R}\textsubscript{solar} = 0.984 and $\varepsilon$ = 0.95 (analytical spectral model calibrated to MODTRAN profiles \cite{nwaji2025,han2022criteria}, not raw line-by-line MODTRAN spectra). \textbf{b} 2D daytime net cooling feasibility contour versus solar reflectance \textit{R}\textsubscript{solar} and broadband emittance $\varepsilon$ (broadband $\varepsilon$\textsubscript{8--13} = $\varepsilon$\textsubscript{out}, \textit{T}\textsubscript{s} = \textit{T}\textsubscript{amb} = 32 $^\circ$C, \textit{G} = 1,000 W m\textsuperscript{$-$2}), showing the \textit{P}\textsubscript{net} = 0 W m\textsuperscript{$-$2} cutoff and Nie et al. (2026) aging benchmarks (\textdagger{}secondary press release figures \cite{nie2026}). \textbf{c} Coupled annual avoided Scope 2 CO\textsubscript{2} emissions and simple payback (SGD 0.2400 kWh\textsuperscript{$-$1}) versus roof \textit{U}-value on a 10,000 m\textsuperscript{2} Singapore roof (\textit{G}\textsubscript{avg} = 450 W m\textsuperscript{$-$2}). \textbf{d} Predicted 40-ft outdoor BESS annual envelope HVAC electricity savings at 450 and 650 W m\textsuperscript{$-$2} versus aged grey and good white coatings.}
+\label{fig:fig4}
+\end{figure}
+
+
+Fig. 4a--b and Table 5 summarise the core computational predictions. Under Singapore clear-sky midday conditions, net broadband cooling drops from 107.4 W m\textsuperscript{$-$2} ($\Delta$\textit{T}\textsubscript{sub} = 9.20 $^\circ$C) in dry air to 35.4 W m\textsuperscript{$-$2} ($\Delta$\textit{T}\textsubscript{sub} = 2.96 $^\circ$C at \textit{h}\textsubscript{c} = 6 W m\textsuperscript{$-$2} K\textsuperscript{$-$1}; 1.97 $^\circ$C at \textit{h}\textsubscript{c} = 12 W m\textsuperscript{$-$2} K\textsuperscript{$-$1}), consistent with Han et al.'s \textasciitilde{}2 $^\circ$C rooftop measurements in Singapore \cite{han2022coating}. Under 35\% partly cloudy skies (750 W m\textsuperscript{$-$2}), broadband net cooling reaches 41.0 W m\textsuperscript{$-$2} compared to 26.0 W m\textsuperscript{$-$2} for a selective 8--13 $\mu$m emitter. Across solar reflectance, Singapore clear-sky net cooling declines sharply from +36.4 W m\textsuperscript{$-$2} (\textit{R}\textsubscript{solar} = 0.985) to +21.4 W m\textsuperscript{$-$2} (0.970) and +1.4 W m\textsuperscript{$-$2} (0.950), turning negative at 0.941 ($-$7.6 W m\textsuperscript{$-$2}), 0.860 ($-$88.6 W m\textsuperscript{$-$2}), and 0.830 ($-$118.6 W m\textsuperscript{$-$2}). On a 40-ft BESS enclosure, fresh PDRC (\textit{R}\textsubscript{solar} = 0.975) reduces daytime skin temperature from 41.89 $^\circ$C (aged grey) and 33.59 $^\circ$C (good white) to 29.32 $^\circ$C, saving 1,377 kWh yr\textsuperscript{$-$1} (0.556 t CO\textsubscript{2} yr\textsuperscript{$-$1}) versus grey and 468 kWh yr\textsuperscript{$-$1} (0.189 t CO\textsubscript{2} yr\textsuperscript{$-$1}) versus white at 450 W m\textsuperscript{$-$2} (1,964 and 668 kWh yr\textsuperscript{$-$1} at 650 W m\textsuperscript{$-$2}). On the comparative 10 m toluene tank, fresh PDRC lowers peak roof temperature from 56.86 $^\circ$C (grey) and 37.36 $^\circ$C (good white) to 30.62 $^\circ$C (compressing diurnal liquid-surface swing from 17.3 $^\circ$C to 4.3 $^\circ$C; \textit{K}\textsubscript{E} = 0.0247), cutting standing losses from 1,480.1 kg yr\textsuperscript{$-$1} (grey) and 509.3 kg yr\textsuperscript{$-$1} (good white) to 264.9 kg yr\textsuperscript{$-$1} ($-$48.0\% versus good white; $-$68.5\% versus aged white; $-$82.1\% versus grey; \textit{n}-hexane tracks at $-$47.8\%). If biofouling reduces \textit{R}\textsubscript{solar} to 0.860, however, skin temperature rises to 35.89 $^\circ$C and toluene loss climbs to 453.7 kg yr\textsuperscript{$-$1}, eroding savings versus good white to $-$10.9\% (55.6 kg yr\textsuperscript{$-$1}).
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Summary of deterministic computational model outputs (\texttt{calc\_p03\_pdrc\_cooling.py}) across sky regimes, insulated roofs, 40-ft BESS enclosures, and 10 m toluene storage tanks.}
+\label{tab:t5}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth}rr>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Modelled System \& Regime} & \textbf{\textit{R}\textsubscript{solar}} & \textbf{Day / Night \textit{T}\textsubscript{s} ($^\circ$C)} & \textbf{Primary Computed Metric} & \textbf{Savings vs. Good White} & \textbf{Savings vs. Aged Grey} \\
+\midrule
+Dry Desert Clear Sky (1,000 W m\textsuperscript{$-$2}, \textit{h}\textsubscript{c} = 6) & 0.984 & 22.80 / --- & \textit{P}\textsubscript{net} = 107.4 W m\textsuperscript{$-$2} ($\Delta$\textit{T} = 9.20 $^\circ$C) & --- & --- \\
+SG Clear Sky (1,000 W m\textsuperscript{$-$2}, \textit{h}\textsubscript{c} = 6) & 0.984 & 29.04 / --- & \textit{P}\textsubscript{net} = 35.4 W m\textsuperscript{$-$2} ($\Delta$\textit{T} = 2.96 $^\circ$C) & --- & --- \\
+SG Insulated Roof (10,000 m\textsuperscript{2}, \textit{U} = 0.5) & 0.975 & 29.52 / --- & $\Delta$\textit{q}\textsubscript{in} = 2.22 W m\textsuperscript{$-$2} vs. white & 20,232 kWh (8.17 t) & 64,316 kWh (25.98 t) \\
+\midrule
+40-ft BESS (75 m\textsuperscript{2}, \textit{U} = 1.2, 450 W m\textsuperscript{$-$2}) & 0.975 & 29.32 / --- & $\Delta$\textit{q}\textsubscript{in} = 5.13 / 15.09 W m\textsuperscript{$-$2} & 468 kWh (0.189 t) & 1,377 kWh (0.556 t) \\
+40-ft BESS (75 m\textsuperscript{2}, \textit{U} = 1.2, 650 W m\textsuperscript{$-$2}) & 0.975 & 29.32\textdagger{} / --- & Clear-sky upper sensitivity & 668 kWh (0.270 t) & 1,964 kWh (0.793 t) \\
+\midrule
+10 m Tank --- Aged Grey (\textit{U} = 4.0) & 0.400 & 56.86 / 24.18 & 1,480.1 kg yr\textsuperscript{$-$1} (\textit{K}\textsubscript{E} = 0.1121) & +190.6\% loss & Baseline \\
+10 m Tank --- Aged White (\textit{U} = 4.0) & 0.660 & 44.99 / 24.05 & 841.0 kg yr\textsuperscript{$-$1} (\textit{K}\textsubscript{E} = 0.0697) & +65.1\% loss & $-$43.2\% \\
+10 m Tank --- Good White (\textit{U} = 4.0) & 0.830 & 37.36 / 24.05 & 509.3 kg yr\textsuperscript{$-$1} (\textit{K}\textsubscript{E} = 0.0449) & Baseline & $-$65.6\% \\
+10 m Tank --- Biofouled PDRC & 0.860 & 35.89 / 23.98 & 453.7 kg yr\textsuperscript{$-$1} (\textit{K}\textsubscript{E} = 0.0405) & 55.6 kg ($-$10.9\%) & $-$69.3\% \\
+10 m Tank --- Fresh PDRC (\textit{U} = 4.0) & 0.975 & 30.62 / 23.93 & 264.9 kg yr\textsuperscript{$-$1} (\textit{K}\textsubscript{E} = 0.0247) & 244.4 kg ($-$48.0\%) & 1,215.2 kg ($-$82.1\%) \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\raggedright \textdagger{}29.32 $^\circ$C is the 450 W m\textsuperscript{$-$2} base equilibrium BESS skin temperature; 650 W m\textsuperscript{$-$2} scales daytime solar cooling load proportionally. All figures are computational predictions prior to experimental verification.}
+\end{table}
+
+
+\clearpage
+
+\section{Proposed Experimental Methodology (WP1--WP5)}
+
+Because all results reported in Section 6 are computational predictions, empirical validation is structured into five sequential and partially overlapping work packages (WP1--WP5). To prioritise laboratory efficiency and faculty oversight, the programme is divided into \textbf{Stage 1: Essential Proof-of-Concept} (WP1 coupon fabrication and WP2 optical verification, establishing whether a PFAS-free formulation clears Singapore's optical threshold) and \textbf{Stage 2: Follow-On Environmental and Thermal Validation} (WP3 outdoor thermal/mini-BESS testing, WP4 accelerated durability, and WP5 tropical algal biofouling). All work packages described below are proposed pre-experimental protocols contingent on formal faculty supervision, safety training, and shared instrument access across prospective Malaysian university laboratories; no laboratory access has yet been secured. Table 6 provides an executive overview, followed by detailed protocols in Sections 7.1--7.5 (sample counts are tabulated in Appendix A, Table A2).
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Executive overview of the proposed five-work-package experimental programme distinguishing Stage 1 essential proof-of-concept from Stage 2 follow-on validation.}
+\label{tab:t6}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{WP \& Stage} & \textbf{Core Activity} & \textbf{Primary Instruments} & \textbf{Coupons (est.)} & \textbf{Window} \\
+\midrule
+WP1 (Stage 1) & PFAS-free formulation \& primed coupon fabrication ($\ge$ 3 batches) & High-shear mixer, ultrasonicator, blade/spray booth, DFT gauge & 24--36 coated + controls & Days 1--20 (spray refine D35--50) \\
+WP2 (Stage 1) & Broadband solar reflectance \& 8--13 $\mu$m spectral emittance & UV--Vis--NIR integrating sphere (0.3--2.5 $\mu$m); FTIR (8--13 $\mu$m)\textdagger{} & 18--24 scans (fresh + aged) & Days 15--30 \& Days 55--60 \\
+\midrule
+WP3 (Stage 2) & Primary BESS: 14-d rooftop rack \& 5 W mini-BESS (optional CR-10 check) & Pyranometer, PT100/ESP32 logger, 5 W heater (optional fume hood) & 9 rack + 3 BESS boxes (+ opt. 3 cans) & Days 35--60 \\
+WP4 (Stage 2) & Static/sliding WCA, ASTM D3359 adhesion \& QUV weathering & Optical goniometer, ASTM G154 QUV chamber, adhesion kit & 9--12 aged + controls & Days 20--55 \\
+WP5 (Stage 2) & 28-d \textit{Chlorella}/\textit{Trentepohlia} biofouling \& leachate assay & BSL-1 laminar hood, >85\% RH growth chamber, ImageJ & 12--15 inoculated + blanks & Days 25--58 \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\raggedright Stage 2 activities (WP3--WP5) proceed only after Stage 1 (WP1--WP2) confirms proposed optical targets under faculty review; all primary experimental work focuses on BESS enclosure coatings. \textdagger{}ASTM C1371 emissometer serves only as a preliminary broadband screening fallback, not spectrally resolved 8--13 $\mu$m spectroscopy.}
+\end{table}
+
+
+\subsection{WP1 --- PFAS-Free Material Formulation and Spray/Drawdown Coupon Fabrication}
+\noindent\textit{[Stage 1: Essential Proof-of-Concept]}\par\vspace{3pt}
+\begin{description}[leftmargin=0pt,labelsep=4pt,itemsep=2pt,parsep=0pt]
+  \item[\textbf{Objective:}] Formulate and fabricate at least three reproducible batches of a sprayable or doctor-bladed PFAS-free, surface-TiO\textsubscript{2}-free porous composite coating (siloxane/polyolefin binder with BaSO\textsubscript{4}, amorphous SiO\textsubscript{2}, and \textit{h}-BN fillers plus a hydrophobic fumed nano-SiO\textsubscript{2} topcoat) over primed metallic test coupons.
+  \item[\textbf{Step-by-Step Procedure:}] (i) Prepare steel and aluminium substrates (degrease, grit-blast or abrade lightly, apply ISO 12944-equivalent zinc-phosphate epoxy primer at 80--120 $\mu$m and cure); (ii) disperse wide-bandgap inorganic pigments (BaSO\textsubscript{4}, SiO\textsubscript{2}, \textit{h}-BN; target multimodal diameter 0.2--5 $\mu$m) in a non-fluorinated siloxane/acrylic-polyolefin binder via high-shear mixing and probe ultrasonication; (iii) deposit the 200--300 $\mu$m porous reflective/emissive mid-layer via drawdown bar (baseline screening) and airless/HVLP spray gun under monitored ambient relative humidity (70--95\% RH) to evaluate spray pore retention; (iv) apply the 20--40 $\mu$m non-fluorinated siloxane/nano-SiO\textsubscript{2} superhydrophobic topcoat and cure according to binder supplier guidelines (exact mass fractions and curing schedules to be optimised iteratively during WP1).
+  \item[\textbf{Required Equipment \& Facilities:}] Analytical balance ($\pm$0.1 mg), high-shear disperser / magnetic stirrer, ultrasonic probe/bath, fume hood, film applicator (doctor blade) and spray booth with HVLP/airless spray gun, dry-film thickness (DFT) gauge, drying oven, and optional SEM/cross-section microscopy for pore morphology inspection.
+  \item[\textbf{Sample Geometry \& Specifications:}] Flat carbon-steel and aluminium alloy coupons (50 $\times$ 50 $\times$ 1.5 mm for optical and biofouling tests; 100 $\times$ 150 $\times$ 1.5 mm for outdoor thermal and weathering racks), total target dry-film thickness 300--450 $\mu$m (primer + reflective mid-layer + anti-fouling topcoat).
+  \item[\textbf{Controls \& Replicates:}] Minimum \textit{n} = 3 independent formulation batches (3 technical replicates per batch per test). Controls: (C1) commercial marine white TiO\textsubscript{2} acrylic/polyurethane paint, (C2) industrial matte grey steel primer/topcoat, and (C3) uncoated epoxy-primed steel reference.
+  \item[\textbf{Measured Metrics:}] Dry-film thickness ($\mu$m), visual uniformity and crack-free film continuity, cross-cut adhesion baseline (ASTM D3359), and cross-sectional pore size distribution (SEM, if accessible).
+  \item[\textbf{Estimated Duration:}] Days 1--20 (formulation screening and initial coupon fabrication within Phase 1; spray-humidity refinement Days 35--50).
+  \item[\textbf{Prospective Host Facilities:}] Materials synthesis and polymer coating laboratories at UPM (Institute of Nanoscience and Nanotechnology [ION2] or Faculty of Engineering), UTM (Faculty of Chemical and Energy Engineering), UM, or UiTM (prospective only; no laboratory access has been confirmed to date).
+  \item[\textbf{Technical Risks \& Limitations:}] High pigment loading (approaching 50--60 vol\% PVC) risks mud-cracking or chalking during drying; spray deposition at 70--95\% equatorial RH may induce premature solvent blushing or pore collapse, lowering \textit{R}\textsubscript{solar} relative to drawdown films.
+\end{description}
+
+\subsection{WP2 --- Broadband Solar Reflectance and 8--13 $\mu$m Spectral Emittance Characterisation}
+\noindent\textit{[Stage 1: Essential Proof-of-Concept]}\par\vspace{3pt}
+\begin{description}[leftmargin=0pt,labelsep=4pt,itemsep=2pt,parsep=0pt]
+  \item[\textbf{Objective:}] Quantify hemispherical solar reflectance \textit{R}\textsubscript{solar} (0.3--2.5 $\mu$m), near-UV reflectance \textit{R}\textsubscript{300--400}, and 8--13 $\mu$m atmospheric-window spectral emittance $\varepsilon$\textsubscript{8--13} of WP1 coupons and baseline controls to verify whether the formulation achieves the proposed optical performance targets (\textit{R}\textsubscript{solar} $\ge$ 0.970, $\varepsilon$\textsubscript{8--13} $\ge$ 0.90) \cite{han2022criteria}.
+  \item[\textbf{Step-by-Step Procedure:}] (i) Measure total hemispherical spectral reflectance $\rho$($\lambda$) from 300 to 2,500 nm at 1--5 nm intervals using a UV--Vis--NIR spectrophotometer equipped with a PTFE/Spectralon-calibrated integrating sphere (ASTM E903); (ii) weight $\rho$($\lambda$) against the ASTM G173 AM1.5G global solar irradiance spectrum to compute \textit{R}\textsubscript{solar} and \textit{R}\textsubscript{300--400}; (iii) measure mid-infrared spectral reflectance $\rho$\textsubscript{IR}($\lambda$) across 2.5--20 $\mu$m (focusing on the 8--13 $\mu$m atmospheric window) via FTIR spectrometer equipped with a gold-coated integrating sphere or calibrated diffuse-reflectance accessory; (iv) derive 8--13 $\mu$m spectral emittance via Kirchhoff's law, $\varepsilon$($\lambda$) = 1 $-$ $\rho$\textsubscript{IR}($\lambda$) (valid for opaque coated metallic substrates with zero transmittance), and integrate weighted against a 305.15 K (32 $^\circ$C) Planck blackbody distribution.
+  \item[\textbf{Required Equipment \& Facilities:}] UV--Vis--NIR spectrophotometer with 60--150 mm integrating sphere (300--2,500 nm) and Spectralon white reference; FTIR spectrometer with gold integrating sphere or calibrated mid-IR diffuse reflectance accessory (2.5--20 $\mu$m). A portable thermal emissometer conforming to ASTM C1371 provides broadband total hemispherical emittance measurements and may serve only as a preliminary broadband screening fallback; it must not be treated as spectrally resolved 8--13 $\mu$m atmospheric-window emittance spectroscopy.
+  \item[\textbf{Sample Geometry \& Specifications:}] 50 $\times$ 50 mm flat coated coupons from WP1 (fresh baseline, post-QUV aged, and post-biofouling cleaned/uncleaned states); minimum 3 spot measurements per coupon across 3 replicates.
+  \item[\textbf{Controls \& Replicates:}] Certified Spectralon/BaSO\textsubscript{4} reference standard; gold diffuse IR standard; commercial marine white paint (C1) and industrial grey paint (C2) measured identically on the same instruments.
+  \item[\textbf{Measured Metrics:}] AM1.5G weighted solar reflectance \textit{R}\textsubscript{solar} (0.3--2.5 $\mu$m), UV reflectance \textit{R}\textsubscript{300--400}, integrated atmospheric-window spectral emittance $\varepsilon$\textsubscript{8--13} (8--13 $\mu$m), broadband thermal emittance $\varepsilon$\textsubscript{2.5--20}, and batch-to-batch standard deviation.
+  \item[\textbf{Estimated Duration:}] Days 15--30 (Stage 1 optical gate); repeat post-aging optical scans on Days 55--60.
+  \item[\textbf{Prospective Host Facilities:}] Central analytical instrumentation units at UPM (ION2 / Faculty of Science), UM, USM, UTM, or UiTM offering shared UV--Vis--NIR integrating-sphere and FTIR mid-IR reflectance access (prospective; dependent on instrument booking).
+  \item[\textbf{Technical Risks \& Limitations:}] Gold-coated FTIR integrating spheres are less widely available than standard ATR-FTIR modules. If a gold integrating sphere is unavailable locally, inter-university collaborative FTIR measurement will be sought; any ASTM C1371 emissometer readings will be explicitly restricted and reported solely as preliminary broadband hemispherical screening rather than 8--13 $\mu$m spectral emittance data.
+\end{description}
+
+\subsection{WP3 --- Outdoor Tropical Thermal Performance and Scaled Mini-BESS Enclosure Validation}
+\noindent\textit{[Stage 2: Follow-On Validation (Gated on WP2 Pass)]}\par\vspace{3pt}
+\begin{description}[leftmargin=0pt,labelsep=4pt,itemsep=2pt,parsep=0pt]
+  \item[\textbf{Objective:}] Validate real-world sub-ambient daytime cooling power and enclosed-cavity temperature reduction for the primary BESS enclosure application under Malaysian equatorial sky conditions, and calibrate the coupled conduction model (\texttt{calc\_p03\_pdrc\_cooling.py}) against measured irradiance, ambient temperature, relative humidity, and wind speed.
+  \item[\textbf{Step-by-Step Procedure:}] (i) Primary outdoor coupon rack: mount 100 $\times$ 150 mm PDRC, commercial white, and industrial grey coupons on an insulated outdoor test rack (extruded polystyrene backing, wind-shielded and unshielded slots) fitted with calibrated PT100/Type-K thermocouples, a pyranometer (0.3--2.8 $\mu$m), ambient T/RH sensor, and anemometer logged at 60 s intervals via an IP65 ESP32/data-acquisition module for 14 continuous days; (ii) Primary scaled mini-BESS enclosure test: construct three identical sealed metallic mini-BESS test boxes (approx. 300 $\times$ 300 $\times$ 300 mm sheet steel, coated with PDRC vs. white vs. grey) each containing a controlled 5 W internal resistive heater to emulate baseline internal \textit{I}\textsuperscript{2}\textit{R} dissipation, logging exterior skin and interior air temperatures continuously; (iii) Optional secondary comparative evaporative screening (strictly subordinate to BESS testing and subject to Laboratory Safety Rule CR-10): if laboratory capacity permits, run outdoor distilled-water-only mass-loss checks in vented cans and confine any ethyl acetate evaporative screening exclusively inside a certified explosion-proof fume hood under controlled radiative lamps.
+  \item[\textbf{Required Equipment \& Facilities:}] Unshaded university rooftop test deck (with safety approval), Class-A/B pyranometer, calibrated PT100 or Type-K thermocouples, weatherproof ESP32/datalogger, 5 W DC resistive heater + power supply; precision balance and certified explosion-proof fume hood (required only if the optional secondary evaporative check is executed).
+  \item[\textbf{Sample Geometry \& Specifications:}] Three 100 $\times$ 150 mm flat coupons per coating type (rack test); three 300 mm cubic sheet-steel mini-BESS enclosures; optional three 500 mL metallic vented test cans.
+  \item[\textbf{Controls \& Replicates:}] Side-by-side simultaneous exposure of PDRC, commercial white paint (C1), and industrial grey paint (C2) under identical sky view factor, solar incidence, and wind conditions to eliminate day-to-day meteorological confounding.
+  \item[\textbf{Measured Metrics:}] Primary BESS metrics: sub-ambient temperature depression $\Delta$\textit{T}\textsubscript{sub} = \textit{T}\textsubscript{amb} $-$ \textit{T}\textsubscript{s} ($^\circ$C), peak noon mini-BESS interior cavity temperature reduction $\Delta$\textit{T}\textsubscript{in} ($^\circ$C), time-resolved diurnal temperature swing, and root-mean-square error (RMSE) between measured \textit{T}\textsubscript{s}(\textit{t}) and Python model predictions. Optional comparative metric: water/fume-hood ethyl acetate mass loss reduction (\%).
+  \item[\textbf{Estimated Duration:}] Days 35--60 (14-day continuous rooftop deployment plus optional 5-day indoor fume-hood evaporative check, subject to parallel instrument and facility availability).
+  \item[\textbf{Prospective Host Facilities:}] Faculty of Engineering or Faculty of Forestry and Environment rooftop monitoring decks (UPM, UM, or UTeM; prospective only; electrical instrumentation supported by UM Electrical Engineering team members).
+  \item[\textbf{Technical Risks \& Limitations:}] Equatorial cloud transients and afternoon convective rainstorms create highly variable irradiance; scaled 300 mm mini-enclosures exhibit higher surface-area-to-volume ratios than 40-ft commercial BESS containers and cannot substitute for full-scale OEM thermal qualification.
+\end{description}
+
+\subsection{WP4 --- Surface Wettability, Adhesion, and Accelerated Weathering Durability}
+\noindent\textit{[Stage 2: Follow-On Validation (Gated on WP2 Pass)]}\par\vspace{3pt}
+\begin{description}[leftmargin=0pt,labelsep=4pt,itemsep=2pt,parsep=0pt]
+  \item[\textbf{Objective:}] Evaluate whether the PFAS-free siloxane/nano-SiO\textsubscript{2} topcoat maintains Cassie--Baxter superhydrophobicity, mechanical adhesion over marine primer, and optical reflectance stability under accelerated UV-A/condensation weathering.
+  \item[\textbf{Step-by-Step Procedure:}] (i) Measure static water contact angle (WCA, 5 $\mu$L deionised water droplets at 5 locations per coupon) and sliding/roll-off angle via optical goniometer before and after aging; (ii) perform ASTM D3359 cross-cut tape adhesion testing on epoxy-primed steel coupons; (iii) expose coated coupons and controls to cyclic UV-A (340 nm) irradiation and 50 $^\circ$C dark condensation cycles in a QUV accelerated weathering chamber (ASTM G154, Cycle 1) for up to 300--500 h within the 60-day experimental window (scaled screening prior to multi-thousand-hour industrial testing); (iv) re-measure WCA, surface chalking/microcracking, and \textit{R}\textsubscript{solar} / $\varepsilon$\textsubscript{8--13} (via WP2) after weathering.
+  \item[\textbf{Required Equipment \& Facilities:}] Contact angle goniometer (static WCA \& tilting stage), QUV accelerated weathering tester (UV-A 340 nm + condensation), ASTM D3359 cross-cut adhesion kit, optical microscope.
+  \item[\textbf{Sample Geometry \& Specifications:}] 50 $\times$ 50 mm and 75 $\times$ 150 mm primed steel/aluminium coupons matching QUV chamber panel holders.
+  \item[\textbf{Controls \& Replicates:}] \textit{n} = 3 coupons per coating formulation alongside unaged dark-stored sibling coupons and commercial marine white control (C1).
+  \item[\textbf{Measured Metrics:}] Static WCA ($^\circ$), sliding/roll-off angle ($^\circ$), ASTM D3359 adhesion rating (0B--5B), post-QUV reflectance change $\Delta$\textit{R}\textsubscript{solar}, and emittance shift $\Delta$$\varepsilon$\textsubscript{8--13}.
+  \item[\textbf{Estimated Duration:}] Days 20--55 (concurrent with WP5 following Stage 1 WP2 screening).
+  \item[\textbf{Prospective Host Facilities:}] Polymer weathering, surface science, or corrosion laboratories at UPM, UTM, UM, or UiTM (prospective only).
+  \item[\textbf{Technical Risks \& Limitations:}] A 300--500 h QUV exposure serves only as a preliminary screening filter for UV photostability and binder chalking; it does not replicate multi-year tropical acid-rain, soot deposition, or mechanical abrasion cycles.
+\end{description}
+
+\subsection{WP5 --- Accelerated Tropical Algal Biofouling Resistance Assay}
+\noindent\textit{[Stage 2: Follow-On Validation (Gated on WP2 Pass)]}\par\vspace{3pt}
+\begin{description}[leftmargin=0pt,labelsep=4pt,itemsep=2pt,parsep=0pt]
+  \item[\textbf{Objective:}] Test the central material hypothesis that physical Cassie--Baxter water repellency alone---without copper, zinc pyrithione, or isothiazolinone biocides---suppresses tropical microalgal attachment and preserves \textit{R}\textsubscript{solar} above the equatorial cooling threshold \cite{asmone2020}.
+  \item[\textbf{Step-by-Step Procedure:}] (i) Maintain non-pathogenic Biosafety Level 1 (BSL-1) green microalgal cultures (\textit{Chlorella vulgaris} as a standardised fast-growing bench surrogate, complemented by sub-aerial \textit{Trentepohlia} sp. if locally isolated and approved by the host phycology lab) in Bold's Basal Medium (BBM); (ii) mount sterilised 50 $\times$ 50 mm coated coupons and controls on angled racks (15$^\circ$--30$^\circ$ tilt, mimicking BESS roof drainage) inside a humidified environmental chamber (>85\% RH, 28--30 $^\circ$C, 12 h light / 12 h dark cycle) receiving periodic fine mist inoculation and deionised water dew-runoff cycles over 28 days (adapted from ASTM D5589 / Asmone \& Chew tropical facade protocol \cite{asmone2020}); (iii) photograph coupons weekly under fixed white-balanced lighting for ImageJ fractional biofilm coverage analysis; (iv) at Day 28, gently rinse coupons with deionised water to simulate tropical rain wash-off, dry at ambient temperature, and quantify residual biofilm area (\%), chlorophyll-\textit{a} / colorimetric shift ($\Delta$\textit{E}), WCA retention, and post-biofouling \textit{R}\textsubscript{solar} (WP2); (v) verify zero acute aquatic toxicity / biocide leaching via control-medium algal growth comparison on coupon leachates.
+  \item[\textbf{Required Equipment \& Facilities:}] BSL-1 microbiology/phycology laminar flow hood, autoclave, illuminated growth/humidity chamber (>85\% RH), sterile BBM media, digital camera + macro stand with colour calibration chart, ImageJ software, UV--Vis--NIR (WP2), and contact angle goniometer (WP4).
+  \item[\textbf{Sample Geometry \& Specifications:}] 50 $\times$ 50 mm coated coupons (\textit{n} = 3 per coating formulation + \textit{n} = 3 uninoculated humidity-only blanks).
+  \item[\textbf{Controls \& Replicates:}] Positive fouling control: hydrophilic commercial marine white TiO\textsubscript{2} paint (C1) and un-topcoated porous Layer 2 control (without hydrophobic nano-SiO\textsubscript{2}); negative sterility control: uninoculated humidified PDRC coupons.
+  \item[\textbf{Measured Metrics:}] Fractional biofilm surface coverage (\%), post-exposure and post-rinse solar reflectance drop $\Delta$\textit{R}\textsubscript{solar}, static WCA retention ($^\circ$), colorimetric $\Delta$\textit{E}, and leachate non-toxicity confirmation (zero growth inhibition in free suspension).
+  \item[\textbf{Estimated Duration:}] Days 25--58 (28-day accelerated exposure + pre/post characterisation).
+  \item[\textbf{Prospective Host Facilities:}] Microbiology, phycology, or environmental science laboratories at UPM (Faculty of Forestry and Environment or Faculty of Biotechnology and Biomolecular Sciences) or UM (prospective only; subject to host biosafety SOP and supervisor approval).
+  \item[\textbf{Technical Risks \& Limitations:}] Benchtop \textit{Chlorella} assays accelerate colonisation relative to outdoor exposure but omit airborne fungal spores, atmospheric black carbon/soot, and multi-species tropical lichen succession; sustained horizontal water pooling can still trigger Cassie-to-Wenzel wetting transition.
+\end{description}
+
+\section{Experimental Validation Criteria and Go/No-Go Decision Milestones}
+
+To enforce rigorous scientific discipline and prevent premature scale-up, progression between Stage 1 (WP1--WP2), Stage 2 (WP3--WP5), and post-project engineering translation is governed by pre-defined quantitative criteria (Table 7). The matrix explicitly separates published literature benchmarks, deterministic computational thresholds, proposed experimental acceptance targets (Milestones H1--H4), and faculty/regulatory review checkpoints.
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Experimental success criteria and Go/No-Go decision milestones distinguishing literature benchmarks, computational thresholds, proposed experimental targets, and discontinuation/reformulation criteria.}
+\label{tab:t7}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Milestone \& Domain} & \textbf{Literature / Model Threshold} & \textbf{Proposed Experimental Target (Pass)} & \textbf{Discontinuation / Reformulation Criterion} \\
+\midrule
+Gate H1 (Day 30): Optical Performance (WP1--WP2) & SG sub-ambient cutoff \textit{R}\textsubscript{solar} > 0.970, $\varepsilon$\textsubscript{8--13} > 0.80 \cite{han2022criteria}; \textit{P}\textsubscript{net} = 0 near \textit{R} $\approx$ 0.945--0.950 & \textit{R}\textsubscript{solar} $\ge$ 0.970, \textit{R}\textsubscript{300--400} $\ge$ 0.90, and $\varepsilon$\textsubscript{8--13} $\ge$ 0.90 across $\ge$ 3 independent PFAS-free batches & Reformulate or halt Stage 2 if $\ge$ 3 batches remain \textit{R}\textsubscript{solar} < 0.955 or $\varepsilon$\textsubscript{8--13} < 0.85. \\
+Gate H2 (Day 60): Biofouling \& Wettability (WP4--WP5) & Biofouling drop to \textit{R} = 0.860 cuts tank VOC benefit by 77\% ($-$48.0\% $\rightarrow$ $-$10.9\%) \cite{nie2026,asmone2020} & Post-28-d algal \& QUV $\Delta$\textit{R}\textsubscript{solar} $\le$ 0.020, WCA $\ge$ 140$^\circ$, biofilm coverage < 5\%, zero leachate toxicity & Reformulate topcoat or discontinue if WCA < 110$^\circ$, biofilm > 15\%, or post-exposure \textit{R}\textsubscript{solar} < 0.930. \\
+Gate H3 (Day 60): Outdoor Thermal \& Mini-BESS (WP3) & Model predicts $\Delta$\textit{T}\textsubscript{sub} = 2.0--3.0 $^\circ$C (clear sky) and $-$48.0\% supplementary tank VOC cut \cite{han2022coating,chen2023tank} & Positive noon sub-ambient cooling vs. white/grey; 5 W mini-BESS $\Delta$\textit{T}\textsubscript{in} $\ge$ 3--5 $^\circ$C (optional $\ge$ 35--50\% hood cut) & Re-evaluate BESS thermal leverage if internal \textit{I}\textsuperscript{2}\textit{R} heat reduces $\Delta$\textit{T}\textsubscript{in} < 1.0 $^\circ$C. \\
+Gate H4 (Day 60): Sprayability \& Adhesion (WP1, WP4) & High-PVC paints (>55--60\%) risk cracking; equatorial spray occurs at 70--95\% RH \cite{li2021} & ASTM D3359 adhesion $\ge$ 4B on epoxy primer; spray vs. drawdown reflectance loss $\le$ 0.020 & Defer spray field trials and optimise binder rheology if spray \textit{R}\textsubscript{solar} drops > 0.020. \\
+Academic \& Regulatory Review (Days 61--90) & ISO 12944 marine primer; UL 9540A / ASTM E84 Class A; FTO vs. i2Cool \cite{lin2023,chen2023tank} \& SPACECOOL & Faculty technical review of calibrated model; $\ge$ 60--75 wt\% inorganic fire screen; clear patent design-around & Do not advance to pilot scale if blocking patent claims or Class A fire-spread compliance cannot be resolved. \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\raggedright Laboratory safety compliance (Rule CR-10: water-only rooftop cans, fume-hood-only organic solvents) is a non-negotiable operational prerequisite across all milestones.}
+\end{table}
+
+
+\section{Expected Outcomes and Scientific Contributions}
+
+To maintain a strict boundary between completed analytical work and prospective empirical findings, the outcomes of this programme are categorised into four distinct tiers:
+
+
+\begin{enumerate}
+  \item \textbf{Completed Computational Contributions (Available Now):} A transparent, bit-reproducible Python modelling framework (\texttt{calc\_p03\_pdrc\_cooling.py}) coupling equatorial spectral radiative transfer (2.5--50.0 $\mu$m thermal IR and 0.3--2.5 $\mu$m solar), conductive envelope \textit{U}-value coupling, 40-ft BESS cooling balances, and EPA AP-42 storage tank evaporation thermodynamics. This baseline clarifies quantitatively why high-\textit{U} metallic enclosures outperform insulated roofs in equatorial climates.
+  \item \textbf{Expected Experimental Outcomes (Unverified Pre-Experimental Targets Contingent on WP1--WP5):} Empirical evaluation of whether non-fluorinated BaSO\textsubscript{4}/SiO\textsubscript{2}/\textit{h}-BN composites can meet the proposed optical targets (\textit{R}\textsubscript{solar} $\ge$ 0.970 across 0.3--2.5 $\mu$m; $\varepsilon$\textsubscript{8--13} $\ge$ 0.90 across 8--13 $\mu$m), empirical 28-day \textit{Chlorella}/\textit{Trentepohlia} biofouling data testing (rather than assuming) whether a biocide-free siloxane/nano-SiO\textsubscript{2} topcoat can satisfy the proposed biofilm (< 5\%) and WCA ($\ge$ 140$^\circ$) targets compared to commercial TiO\textsubscript{2} marine white paints, and 14-day tropical outdoor BESS thermal datasets calibrating model predictions against Malaysian meteorological variability.
+  \item \textbf{Engineering Design Contributions:} Quantitative structure--property guidelines linking high-humidity spray deposition (70--95\% RH), dry-film porosity, contact-angle stability, and interior enclosure heat rejection under non-zero internal \textit{I}\textsuperscript{2}\textit{R} heat loads.
+  \item \textbf{Preliminary Deployment and Techno-Economic Insights:} Empirically calibrated estimates of coating longevity and maintenance-cycle economics to inform future industry engagement with BESS integrators, EPC coatings contractors, and specialty chemical storage operators.
+\end{enumerate}
+
+\section{Project Timeline and Estimated Budget}
+
+The proposed investigation is structured around a \textbf{60-day core laboratory and outdoor experimental execution period} (Phase 1: Days 1--30; Phase 2: Days 31--60), followed by a \textbf{30-day calibration, techno-economic reconciliation, and reporting phase} (Phase 3: Days 61--90), giving a \textbf{90-day total research programme} (Table 8), \textbf{subject to parallel instrument availability, host laboratory capacity, and formal supervisory approval}. Because Stage 2 combines concurrent outdoor exposure, 28-day biofouling, and 300--500 h QUV weathering, actual calendar duration will adapt to host instrument queues and formal faculty PI sign-off during Days 1--14.
+
+
+Direct undergraduate consumable expenditure is preliminarily estimated at \textbf{RM 1,500--3,500} (approximately USD 340--795), covering laboratory-grade inorganic pigments (BaSO\textsubscript{4}, amorphous SiO\textsubscript{2}, \textit{h}-BN, hydrophobic fumed nano-SiO\textsubscript{2}), non-fluorinated siloxane binder, commercial marine epoxy primer and white/grey control paints, metallic test coupons, ESP32/PT100 sensor components, and Bold's Basal Medium reagents. This range is an \textbf{unquoted preliminary estimate} assuming shared academic instrument access at host university facilities; external commercial testing fees (if required for UV--Vis--NIR, FTIR, or QUV slots) are excluded and would be scoped separately upon host laboratory consultation.
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Phased 90-day research schedule (60-day core experimental execution plus 30-day calibration and reporting), preliminary unquoted consumable budget, and external facility dependencies.}
+\label{tab:t8}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}Xr>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Phase \& Window} & \textbf{Planned Research Activities} & \textbf{Est. Consumables (RM)} & \textbf{External Dependencies \& Milestones} \\
+\midrule
+Completed Baseline & 1D spectral radiative, envelope \textit{U}-coupling, BESS \& EPA AP-42 Python model & 0 & None; frozen code \& JSON archived in supplementary package. \\
+Phase 1 (Days 1--30): Stage 1 PoC (WP1--WP2) & Confirm faculty supervision \& lab SOP (D1--14); synthesise $\ge$ 3 PFAS-free batches; UV--Vis--NIR \& FTIR optical scans; initiate WP4/WP5 setup & 900--2,000 & Host polymer/materials PI approval; UV--Vis--NIR \& FTIR integrating-sphere booking. \textbf{Milestone H1 (D30).} \\
+Phase 2 (Days 31--60): Stage 2 Validation (WP3--WP5) & Complete 28-d \textit{Chlorella}/\textit{Trentepohlia} bioassay \& QUV weathering; 14-d rooftop rack \& 5 W mini-BESS tests; CR-10 water roof \& hood ethyl acetate tests & 600--1,500 & Phycology BSL-1 bench, QUV slot, rooftop permit, explosion-proof fume hood. \textbf{Milestones H2--H4 (D60).} \\
+\midrule
+Phase 3 (Days 61--90): Calibration \& Reporting & Calibrate Python model against WP2--WP5 empirical data; update unit-economic sensitivity; preliminary fire-code/FTO scoping \& final research manuscript & 0 (incl. above) & Faculty technical review; stakeholder interviews (if pursued post-PoC). \textbf{Total: RM 1,500--3,500.} \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\raggedright The 60-day core experimental schedule (90-day total) is subject to parallel instrument availability, host laboratory capacity, and formal supervisory approval. Consumable budget (RM 1,500--3,500) is an unquoted preliminary undergraduate estimate excluding external commercial testing fees, formal patent counsel, or full-scale UL 9540A / ISO 12944 certification.}
+\end{table}
+
+
+\section{Environmental, Safety, Regulatory and Preliminary Commercial Considerations}
+
+\subsection{Environmental, Health, Safety, and Regulatory Boundaries}
+
+Rigorous environmental accounting and safety governance are embedded into the coating architecture from the outset (Table 9). First, passive radiative cooling provides \textbf{zero carbon dioxide removal (CDR)}; its climate mitigation value consists strictly of Scope 2 avoided electricity emissions (0.189--0.556 t CO\textsubscript{2} yr\textsuperscript{$-$1} per 40-ft BESS container at EMA's 0.404 kg CO\textsubscript{2} kWh\textsuperscript{$-$1} \cite{ema2025}) and fugitive VOC abatement (244.4--1,215.2 kg toluene yr\textsuperscript{$-$1} per 10 m tank), reducing tropospheric ozone precursors and occupational solvent exposure. Second, excluding fluoropolymers avoids persistent PFAS environmental release \cite{lohmann2020}, while avoiding leachable copper, pyrithione, and isothiazolinone algicides aligns with PUB/NEA stormwater catchment protection in Singapore and Malaysian Department of Environment (DOE) water-quality standards.
+
+
+Third, three industrial qualification codes define downstream engineering requirements: (i) nocturnal sub-dew condensation (100--500 $\mu$m) requires an ISO 12944 C4/C5M epoxy barrier primer to prevent steel under-film corrosion \cite{trosseille2021}; (ii) Singapore Civil Defence Force (SCDF) and utility BESS fire-safety frameworks (UL 9540A / ASTM E84 Class A flame spread) favour $\ge$ 60--75 wt\% non-combustible inorganic mineral content; and (iii) Civil Aviation Authority of Singapore (CAAS) glare controls near aerodromes require diffuse Lambertian scattering rather than specular metallic reflection. During university experimentation, mandatory \textbf{Laboratory Safety Rule CR-10} strictly prohibits volatile flammable organic solvents on open sunlit rooftops: outdoor evaporative test cans may contain distilled water only, whereas ethyl acetate evaporative screening is confined exclusively inside certified explosion-proof laboratory fume hoods.
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Environmental, health, safety (EHS), and regulatory boundaries governing laboratory testing and prospective tropical hardware deployment.}
+\label{tab:t9}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Domain} & \textbf{Governing Standard / Physical Constraint} & \textbf{Planned Engineering or Safety Control} \\
+\midrule
+Carbon \& Emissions Accounting & EMA 2025 OM GEF = 0.404 kg CO\textsubscript{2} kWh\textsuperscript{$-$1} \cite{ema2025}; zero CDR & Report exclusively as Scope 2 avoided electricity + fugitive VOC reduction. \\
+PFAS \& Biocide Exclusion & Fluoropolymer lifecycle risk \cite{lohmann2020}; PUB/NEA/DOE catchment rules & Non-fluorinated siloxane/polyolefin binder; physical Cassie--Baxter topcoat only. \\
+Under-Film Corrosion & Nocturnal dew condensation (100--500 $\mu$m when \textit{T}\textsubscript{s} < \textit{T}\textsubscript{dp}) \cite{trosseille2021} & Mandatory ISO 12944 C4/C5M zinc-phosphate epoxy primer (Layer 4). \\
+Fire Safety \& Aviation Glare & UL 9540A / SCDF / ASTM E84 Class A; CAAS diffuse glare guidance & Target $\ge$ 60--75 wt\% inorganic mineral loading; diffuse porous scattering surface. \\
+University Lab Safety (CR-10) & Zero flammable volatile solvents on sunlit outdoor rooftops & Distilled water only in outdoor cans; ethyl acetate strictly inside certified fume hood. \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\raggedright Formal UL 9540A, ASTM E84, and ISO 12944 third-party certifications lie outside the 90-day undergraduate scope and belong to post-PoC industrial translation.}
+\end{table}
+
+
+\subsection{Preliminary Techno-Economic and Commercial Context}
+
+To contextualise why the proposed optical and biofouling targets matter economically, a preliminary unit-economic sensitivity analysis was linked to the verified thermal and evaporative outputs (Fig. 5; Table 10). \textbf{All coating prices, raw-material costs, spray-application rates, and payback figures below are unquoted preliminary commercial estimates} (FX 1.33 SGD USD\textsuperscript{$-$1}; baseline tariff SGD 0.2400 kWh\textsuperscript{$-$1} / USD 0.1805 kWh\textsuperscript{$-$1}); no vendor quotations, toll-blender quotes, or customer interviews have been conducted to date. The interdisciplinary team---including Accounting expertise from UniMAP focusing on cost accounting, budgeting, variance analysis, and financial feasibility---will replace these placeholder estimates with verified supplier and operator data during subsequent validation.
+
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig_p01_nature_voc_payback.pdf}
+\caption{\textbf{Supplementary EPA AP-42 VOC computational case study and preliminary industrial payback sensitivity.} \textbf{a} Annual toluene standing evaporative losses on a 10 m fixed-roof steel tank (EPA AP-42 Chapter 7.1 supplementary modelling methodology \cite{epa2020ap42}), contrasting fresh PDRC (\textit{R}\textsubscript{solar} = 0.975: $-$48.0\% vs. good white, $-$82.1\% vs. grey) against biofouled PDRC (\textit{R}\textsubscript{solar} = 0.860: $-$10.9\% vs. good white). \textbf{b} Preliminary base-case simple payback across primary 40-ft BESS and supplementary 10 m VOC tank configurations relative to a 3-year industrial payback benchmark (unquoted preliminary cost estimates anchored to verified thermal yields).}
+\label{fig:fig5}
+\end{figure}
+
+
+For the primary \textbf{40-ft outdoor BESS enclosure} (75 m\textsuperscript{2}), preliminary turnkey pricing of USD 14.00--24.00 m\textsuperscript{$-$2} against estimated variable delivered costs of USD 10.40--8.00 m\textsuperscript{$-$2} (wide-bandgap pigments, siloxane binder, toll blending, and spray application) yields 25.7--66.7\% illustrative unit gross margins. Standalone field retrofits against functional white paint exhibit long paybacks (12.4--21.3 yr at USD 84.45 yr\textsuperscript{$-$1} electricity savings), indicating that economic feasibility narrows toward \textbf{OEM factory pre-coating} replacing industrial grey paint (incremental premium USD 450--750 per container over USD 8.00 m\textsuperscript{$-$2} baseline paint), yielding \textbf{1.8--3.0 yr} simple payback at 450 W m\textsuperscript{$-$2} (\textbf{1.3--2.1 yr} at 650 W m\textsuperscript{$-$2}; Optimistic 4.8 / 3.4 yr). Within the \textbf{supplementary computational case study} on a 10 m fixed-roof VOC tank (314.2 m\textsuperscript{2}), commodity toluene (USD 1.00 kg\textsuperscript{$-$1}) yields unviable standalone paybacks (20.6--33.4 yr versus good white), whereas high-value specialty solvents ($\ge$ USD 5.00 kg\textsuperscript{$-$1}) coated during scheduled 5--7 yr maintenance repaints (incremental premium USD 1,884--5,024 over USD 10.00 m\textsuperscript{$-$2} standard repaint) yield \textbf{1.5--4.1 yr} versus good white and \textbf{0.7--1.7 yr} versus aged white---provided biofouling does not erode reflectance toward 0.860, which stretches payback roughly 4.4-fold. Finally, because commercial incumbents (i2Cool \cite{lin2023,chen2023tank} and SPACECOOL) hold established patents on tank and cabinet radiative cooling systems, any future commercialisation beyond academic proof-of-concept requires formal ASEAN/SG/MY/PCT freedom-to-operate (FTO) clearance focused specifically on the PFAS-free anti-algal binder/pore chemistry, corroborated by structured discovery interviews with BESS integrators, O\&M teams, chemical tank EHS engineers, ISO 12944 coatings contractors, and Malaysian/Singaporean toll paint blenders.
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Preliminary unquoted unit-economic sensitivity for the primary 40-ft BESS enclosure target alongside the supplementary 10 m fixed-roof VOC tank computational case study.}
+\label{tab:t10}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}Xrrr}
+\toprule
+\textbf{Illustrative Financial Metric (Unquoted Preliminary Estimate)} & \textbf{Conservative} & \textbf{Base Case} & \textbf{Optimistic} \\
+\midrule
+\textbf{Primary Target: 40-ft Outdoor BESS Enclosure (75 m\textsuperscript{2})} &  &  &  \\
+Turnkey / OEM Price (USD m\textsuperscript{$-$2} / SGD m\textsuperscript{$-$2}) & 14.00 / 18.62 & 18.00 / 23.94 & 24.00 / 31.92 \\
+Variable Delivered Cost (USD m\textsuperscript{$-$2}; Total USD) & 10.40 (780) & 9.60 (720) & 8.00 (600) \\
+Unit Gross Margin (USD / \%) & 270 (25.7\%) & 630 (46.7\%) & 1,200 (66.7\%) \\
+Full Retrofit Payback vs. White (450 W m\textsuperscript{$-$2}; USD 84.45 yr\textsuperscript{$-$1}) & 12.4 yr & 16.0 yr & 21.3 yr \\
+OEM Incremental Payback vs. Grey (450 / 650 W m\textsuperscript{$-$2}) & 1.8 / 1.3 yr & 3.0 / 2.1 yr & 4.8 / 3.4 yr \\
+\midrule
+\textbf{Supplementary Computational Case: 10 m VOC Tank (314.2 m\textsuperscript{2}, fresh R = 0.975)} &  &  &  \\
+Turnkey Price (USD m\textsuperscript{$-$2} / Total USD) & 16.00 (5,024) & 20.00 (6,280) & 26.00 (8,164) \\
+Variable Delivered Cost (USD m\textsuperscript{$-$2}; Total USD) & 12.00 (3,768) & 11.00 (3,454) & 9.50 (2,983) \\
+Commodity (USD 1/kg) Full Payback (Good White / Grey) & 20.6 / 4.1 yr & 25.7 / 5.2 yr & 33.4 / 6.7 yr \\
+Specialty (USD 5/kg) Incremental Repaint (Good / Aged White) & 1.5 / 0.7 yr & 2.6 / 1.1 yr & 4.1 / 1.7 yr \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\raggedright All financial values represent unquoted preliminary estimates (FX 1.33 SGD USD\textsuperscript{$-$1}; baseline tariff SGD 0.2400 kWh\textsuperscript{$-$1}) anchored to verified thermal/evaporative model outputs; zero vendor quotes or customer interviews have been completed.}
+\end{table}
+
+
+\clearpage
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\appendix
+
+\clearpage
+
+\section{Supporting Model Parameters and Experimental Sample Matrix}
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Coupled roof thermal transmittance (\textit{U}-value) sensitivity on a 10,000 m\textsuperscript{2} Singapore commercial roof (\textit{G}\textsubscript{avg} = 450 W m\textsuperscript{$-$2}, COP = 4.0, \textit{T}\textsubscript{in} = 24 $^\circ$C, baseline tariff SGD 0.2400 kWh\textsuperscript{$-$1}, EMA GEF = 0.404 kg CO\textsubscript{2} kWh\textsuperscript{$-$1} \cite{ema2025}).}
+\label{tab:ta1}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth}rrr>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Roof \textit{U} (W m\textsuperscript{$-$2} K\textsuperscript{$-$1})} & \textbf{Electricity Saved vs. White (kWh yr\textsuperscript{$-$1})} & \textbf{Avoided Scope 2 (t CO\textsubscript{2} yr\textsuperscript{$-$1})} & \textbf{Simple Payback @ SGD 0.2400 (yr)} & \textbf{Physical Scoping Interpretation} \\
+\midrule
+0.3 (High-insulation) & 12,274 & 4.96 & 61.1 & Severe thermal decoupling; minimal chiller benefit. \\
+0.5 (Standard SG roof) & 20,232 & 8.17 & 37.1 & 31.1 yr @ SGD 0.2859 \cite{spgroup2026}; motivates metallic enclosure pivot. \\
+1.0 (Lightly insulated) & 39,386 & 15.91 & 19.0 & Intermediate coupling; exceeds typical industrial payback. \\
+1.5 (Thin warehouse) & 57,544 & 23.25 & 13.0 & Approaches steel BESS coupling (\textit{U} = 1.2 W m\textsuperscript{$-$2} K\textsuperscript{$-$1}). \\
+3.0 (Uninsulated metal) & 106,749 & 43.13 & 7.0 & Strong coupling; approaches uninsulated storage tanks. \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\raggedright Computed deterministically by \texttt{calc\_p03\_pdrc\_cooling.py} using Eq. (4) coupled exterior--interior balance.}
+\end{table}
+
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{Proposed experimental sample and control coupon inventory across WP1--WP5 (contingent on host laboratory access and supervisor approval).}
+\label{tab:ta2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.20\textwidth}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xl>{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Work Package} & \textbf{Specimen Geometry \& Substrate} & \textbf{PDRC Replicates} & \textbf{Control Specimens} & \textbf{Primary Characterisation} \\
+\midrule
+WP1 + WP2 (Stage 1) & 50 $\times$ 50 $\times$ 1.5 mm epoxy-primed steel \& Al coupons & 3 batches $\times$ 3 coupons (9) + spare/spray (6) & Marine white (3), industrial grey (3), primed steel (3) & DFT, ASTM D3359, UV--Vis--NIR (0.3--2.5 $\mu$m), FTIR (8--13 $\mu$m) \\
+WP3 (Stage 2) & 100 $\times$ 150 mm rack coupons; 300 mm mini-BESS boxes; 500 mL cans & 3 rack coupons; 1 PDRC box; 1 PDRC water/solvent can & White \& grey rack (6); white \& grey boxes (2); white \& grey cans (2) & 14-d outdoor PT100/pyranometer logging; 5 W box $\Delta$\textit{T}\textsubscript{in}; CR-10 mass loss \\
+WP4 (Stage 2) & 50 $\times$ 50 mm \& 75 $\times$ 150 mm primed steel/Al QUV panels & 3 QUV-aged + 3 dark-stored reference coupons & Commercial marine white (3 QUV + 3 dark) & Static/roll-off WCA, ASTM G154 QUV (300--500 h), post-QUV WP2 \\
+WP5 (Stage 2) & 50 $\times$ 50 mm primed coupons on 15$^\circ$--30$^\circ$ chamber racks & 3 topcoated PDRC + 3 un-topcoated Layer 2 + 3 sterile blanks & Hydrophilic marine white positive fouling control (3) & 28-d \textit{Chlorella}/\textit{Trentepohlia} coverage (ImageJ), $\Delta$\textit{R}\textsubscript{solar}, WCA, leachate check \\
+\bottomrule
+\end{tabularx}
+\vspace{2pt}
+\parbox{\textwidth}{\scriptsize\raggedright Total estimated coupon count across Stage 1 and Stage 2 is approximately 45--55 coated and control test articles (Stage 1 essential PoC requires only \textasciitilde{}24 flat 50 $\times$ 50 mm coupons).}
+\end{table}
+
+\clearpage
+\section{Computational Reproducibility Package and Core Solver Excerpt}
+All computational outputs in Section~6 and Appendix~A are deterministically reproduced by \texttt{PDRC\_Research\_Supplementary/src/calc\_p03\_pdrc\_cooling.py} (also hosted at \url{https://github.com/Evan-Lim/PDRC}) using only \texttt{numpy} and \texttt{scipy} with zero hardcoded paths or external network requests. Legacy filename prefix \texttt{p03} is preserved strictly for archival checksum traceability. Verified SHA-256 digests: \texttt{calc\_p03\_pdrc\_cooling.py} = \texttt{da736c89600d0185...962c0410}; \texttt{p03\_results\_summary.json} = \texttt{8e420cda1e1e6750...1820df54}.
+
+\begin{lstlisting}[language=Python,caption={Core spectral radiative transfer and coupled-envelope solver functions from \texttt{calc\_p03\_pdrc\_cooling.py}.}]
+# Excerpt from PDRC_Research_Supplementary/src/calc_p03_pdrc_cooling.py
+# Full 825-line deterministic solver supplied in the reproducibility archive.
+
+# Spectral wavelength grid: 2.5 to 50.0 um (covers 97.03% of 305.15 K blackbody flux)
+LAM_UM = np.linspace(2.5, 50.0, 2000)
+LAM_M = LAM_UM * 1e-6
+
+# Polar angle grid for hemispherical integration: 0 to pi/2 (avoid exact pi/2 singularity)
+THETA = np.linspace(0.0, np.pi / 2.0 - 1e-4, 90)
+COS_THETA = np.cos(THETA)
+SIN_THETA = np.sin(THETA)
+# Hemispherical weight = 2 * pi * sin(theta) * cos(theta) * dtheta (integrates to pi)
+ANG_WEIGHT = 2.0 * np.pi * SIN_THETA * COS_THETA
+
+
+def planck_spectral_radiance(lam_m: np.ndarray, temp_k: float) -> np.ndarray:
+    """Spectral blackbody radiance I_{b,lambda}(T) in W/(m^2 * sr * m)."""
+    c1 = 2.0 * H_PLANCK * (C_LIGHT ** 2)
+    c2 = (H_PLANCK * C_LIGHT) / K_BOLTZ
+    exponent = np.clip(c2 / (lam_m * temp_k), 0.0, 700.0)
+    return c1 / ((lam_m ** 5) * np.expm1(exponent))
+
+
+def atm_zenith_transmittance(lam_um: np.ndarray, tau_win: float, tau_sec: float, tau_out: float = 0.03) -> np.ndarray:
+    """
+    Piecewise-smooth spectral zenith transmittance model across 2.5-50 um:
+    - Primary atmospheric window: 8.0-13.0 um (with 9.4-9.8 um O3 absorption dip ~0.65x)
+    - Secondary window: 16.0-22.0 um (open in dry desert, closed in humid tropics)
+    - Opaque H2O / CO2 bands: <8 um, 13-16 um, >22 um
+    Literature-calibrated to MODTRAN Tropical (5,119.4 atm-cm) vs Dry/Subarctic profiles
+    and Berdahl & Martin (1984) clear-sky total emissivity.
+    """
+    tau = np.full_like(lam_um, tau_out, dtype=float)
+    # Smooth window edges (0.25 um transition)
+    w1 = 0.5 * (np.tanh((lam_um - 8.0) / 0.25) - np.tanh((lam_um - 13.0) / 0.25))
+    # Ozone 9.6 um notch (~15-30% absorption in 9.3-9.9 um)
+    o3_notch = 1.0 - 0.22 * np.exp(-((lam_um - 9.6) / 0.35) ** 2)
+    w2 = 0.5 * (np.tanh((lam_um - 16.5) / 0.4) - np.tanh((lam_um - 21.5) / 0.4))
+    tau = np.clip(tau + w1 * (tau_win * o3_notch - tau_out) + w2 * (tau_sec - tau_out), 0.005, 0.98)
+    return tau
+
+
+def surface_emissivity(lam_um: np.ndarray, eps_win: float, eps_out: float) -> np.ndarray:
+    """Spectral surface emissivity: broadband (eps_out == eps_win) or selective (eps_out << eps_win)."""
+    w1 = 0.5 * (np.tanh((lam_um - 8.0) / 0.20) - np.tanh((lam_um - 13.0) / 0.20))
+    return np.clip(eps_out + w1 * (eps_win - eps_out), 0.01, 0.99)
+
+
+def compute_radiative_fluxes(
+    t_surf_k: float,
+    t_amb_k: float,
+    eps_win: float,
+    eps_out: float,
+    tau_win: float,
+    tau_sec: float,
+    tau_out: float = 0.03,
+    cloud_fraction: float = 0.0,
+    cloud_base_temp_offset_k: float = -8.0,
+) -> Dict[str, float]:
+    """
+    Compute hemispherical spectral radiative cooling terms:
+      P_rad(T_s), P_atm(T_amb, PWV, clouds), and spectral band breakdown.
+    Under cloudy fraction f_c, downwelling radiance blends clear-sky radiance with
+    optically thick cloud base emission at T_cloud = T_amb + cloud_base_temp_offset_k.
+    """
+    tau_z = atm_zenith_transmittance(LAM_UM, tau_win, tau_sec, tau_out)
+    eps_s = surface_emissivity(LAM_UM, eps_win, eps_out)
+
+    # Angular atmospheric emissivity: 1 - tau_z^(1/cos(theta))
+    # Shape: (n_theta, n_lam)
+    inv_cos = (1.0 / COS_THETA)[:, None]
+    eps_atm_ang = 1.0 - (tau_z[None, :] ** inv_cos)
+
+    # Clear-sky radiance I_atm_clear and cloud-base radiance
+    i_surf = planck_spectral_radiance(LAM_M, t_surf_k)
+    i_amb = planck_spectral_radiance(LAM_M, t_amb_k)
+    i_cloud = planck_spectral_radiance(LAM_M, t_amb_k + cloud_base_temp_offset_k)
+
+    # Surface emission (isotropic hemispherical: integral over angle gives pi)
+    p_rad_spec = np.pi * eps_s * i_surf
+    p_rad = float(np.trapezoid(p_rad_spec, LAM_M))
+
+    # Clear-sky downwelling absorbed by surface
+    ang_int_eps_atm = np.trapezoid(eps_atm_ang * ANG_WEIGHT[:, None], THETA, axis=0)
+    p_atm_clear_spec = eps_s * i_amb * ang_int_eps_atm
+    p_atm_cloud_spec = np.pi * eps_s * i_cloud * 0.96  # clouds ~0.96 emissivity
+
+    p_atm_spec = (1.0 - cloud_fraction) * p_atm_clear_spec + cloud_fraction * p_atm_cloud_spec
+    p_atm = float(np.trapezoid(p_atm_spec, LAM_M))
+
+    # Effective sky emissivity (defined relative to blackbody at T_amb over full band)
+    p_bb_amb = float(np.trapezoid(np.pi * i_amb, LAM_M))
+    p_sky_down_bb = float(
+        np.trapezoid(
+            (1.0 - cloud_fraction) * i_amb * ang_int_eps_atm
+            + cloud_fraction * np.pi * i_cloud * 0.96,
+            LAM_M,
+        )
+    )
+    eps_sky_eff = p_sky_down_bb / p_bb_amb
+
+    # Band decomposition (8-13 um vs outside 8-13 um)
+    mask_win = (LAM_UM >= 8.0) & (LAM_UM <= 13.0)
+    p_rad_win = float(np.trapezoid(p_rad_spec[mask_win], LAM_M[mask_win]))
+    p_atm_win = float(np.trapezoid(p_atm_spec[mask_win], LAM_M[mask_win]))
+    p_rad_out = p_rad - p_rad_win
+    p_atm_out = p_atm - p_atm_win
+
+    return {
+        "p_rad_w_m2": p_rad,
+        "p_atm_w_m2": p_atm,
+        "p_rad_win_8_13_w_m2": p_rad_win,
+        "p_atm_win_8_13_w_m2": p_atm_win,
+        "p_rad_out_w_m2": p_rad_out,
+        "p_atm_out_w_m2": p_atm_out,
+        "net_ir_at_ts_w_m2": p_rad - p_atm,
+        "eps_sky_eff": eps_sky_eff,
+    }
+
+
+# ... (net_cooling_power and solve_equilibrium_temp omitted for brevity) ...
+
+def solve_coupled_roof_temp(
+    t_amb_k: float,
+    t_in_k: float,
+    r_solar: float,
+    g_solar: float,
+    h_c_ext: float,
+    u_cond: float,
+    eps_win: float,
+    eps_out: float,
+    tau_win: float,
+    tau_sec: float,
+    cloud_fraction: float = 0.0,
+) -> Tuple[float, float]:
+    """
+    Solve coupled exterior roof surface balance including conduction into building:
+      P_rad(T_s) - P_atm(T_amb) + h_c_ext*(T_s - T_amb) + U_cond*(T_s - T_in) - (1-R_solar)*G = 0
+    Returns (T_s [K], q_in_building [W/m^2]).
+    """
+    def residual(ts_k: float) -> float:
+        rad = compute_radiative_fluxes(
+            ts_k, t_amb_k, eps_win, eps_out, tau_win, tau_sec, cloud_fraction=cloud_fraction
+        )
+        p_solar = (1.0 - r_solar) * g_solar
+        q_conv_out = h_c_ext * (ts_k - t_amb_k)
+        q_cond_in = u_cond * (ts_k - t_in_k)
+        return rad["p_rad_w_m2"] - rad["p_atm_w_m2"] + q_conv_out + q_cond_in - p_solar
+
+    ts_k = float(brentq(residual, t_in_k - 30.0, t_amb_k + 80.0))
+    q_in = u_cond * (ts_k - t_in_k)
+    return ts_k, q_in
+
+\end{lstlisting}
+
+
+\end{document}

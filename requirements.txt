@@ -1,0 +1,3 @@
+# Minimal verified runtime dependencies for src/calc_p03_pdrc_cooling.py
+numpy>=2.0
+scipy>=1.0

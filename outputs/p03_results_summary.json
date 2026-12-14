@@ -1,0 +1,939 @@
+{
+  "metadata": {
+    "project": "Project 03 \u2014 Space-Radiative Cooling Metamaterial",
+    "script": "calc_p03_pdrc_cooling.py",
+    "python_version": "3.12",
+    "provenance_legend": {
+      "measured": "Direct official SG or laboratory physical measurements",
+      "literature_derived": "Parameters extracted from verified peer-reviewed papers or EPA/NIST/EMA/MAS documents",
+      "assumed": "Engineering boundary conditions & parametric assumptions explicitly stated",
+      "hypothetical": "Scenario/projection runs for stress-testing performance boundaries"
+    }
+  },
+  "climate_regime_comparison": [
+    {
+      "regime": "dry_desert_clear",
+      "regime_label": "Dry Desert Clear-Sky (PWV ~10 mm / ~1,244 atm-cm)",
+      "emitter": "broadband_pdrc_984",
+      "emitter_label": "Broadband PDRC (R=0.984, eps=0.95, Han 2022 BaSO4/PVDF)",
+      "t_amb_c": 30.0,
+      "g_solar_w_m2": 1000.0,
+      "eps_sky_eff": 0.7202,
+      "p_rad_at_tamb_w_m2": 441.2,
+      "p_atm_absorbed_w_m2": 317.76,
+      "p_net_ir_8_13_w_m2": 100.43,
+      "p_net_ir_out_w_m2": 23.0,
+      "p_solar_abs_w_m2": 16.0,
+      "p_net_at_tamb_w_m2": 107.43,
+      "delta_t_sub_hc0_c": 20.0,
+      "delta_t_sub_hc6_c": 9.2,
+      "delta_t_sub_hc12_c": 6.05
+    },
+    {
+      "regime": "dry_desert_clear",
+      "regime_label": "Dry Desert Clear-Sky (PWV ~10 mm / ~1,244 atm-cm)",
+      "emitter": "selective_pdrc_984",
+      "emitter_label": "Ideal Selective PDRC (R=0.984, eps_8-13=0.95, eps_out=0.10)",
+      "t_amb_c": 30.0,
+      "g_solar_w_m2": 1000.0,
+      "eps_sky_eff": 0.7202,
+      "p_rad_at_tamb_w_m2": 178.46,
+      "p_atm_absorbed_w_m2": 76.34,
+      "p_net_ir_8_13_w_m2": 99.03,
+      "p_net_ir_out_w_m2": 3.09,
+      "p_solar_abs_w_m2": 16.0,
+      "p_net_at_tamb_w_m2": 86.12,
+      "delta_t_sub_hc0_c": 39.34,
+      "delta_t_sub_hc6_c": 10.08,
+      "delta_t_sub_hc12_c": 5.9
+    },
+    {
+      "regime": "sg_tropical_clear",
+      "regime_label": "Singapore Tropical Clear-Sky (PWV ~41 mm / 5,119.4 atm-cm)",
+      "emitter": "broadband_pdrc_984",
+      "emitter_label": "Broadband PDRC (R=0.984, eps=0.95, Han 2022 BaSO4/PVDF)",
+      "t_amb_c": 32.0,
+      "g_solar_w_m2": 1000.0,
+      "eps_sky_eff": 0.8866,
+      "p_rad_at_tamb_w_m2": 453.19,
+      "p_atm_absorbed_w_m2": 401.8,
+      "p_net_ir_8_13_w_m2": 46.89,
+      "p_net_ir_out_w_m2": 4.5,
+      "p_solar_abs_w_m2": 16.0,
+      "p_net_at_tamb_w_m2": 35.39,
+      "delta_t_sub_hc0_c": 6.02,
+      "delta_t_sub_hc6_c": 2.96,
+      "delta_t_sub_hc12_c": 1.97
+    },
+    {
+      "regime": "sg_tropical_clear",
+      "regime_label": "Singapore Tropical Clear-Sky (PWV ~41 mm / 5,119.4 atm-cm)",
+      "emitter": "selective_pdrc_984",
+      "emitter_label": "Ideal Selective PDRC (R=0.984, eps_8-13=0.95, eps_out=0.10)",
+      "t_amb_c": 32.0,
+      "g_solar_w_m2": 1000.0,
+      "eps_sky_eff": 0.8866,
+      "p_rad_at_tamb_w_m2": 183.84,
+      "p_atm_absorbed_w_m2": 136.8,
+      "p_net_ir_8_13_w_m2": 46.21,
+      "p_net_ir_out_w_m2": 0.84,
+      "p_solar_abs_w_m2": 16.0,
+      "p_net_at_tamb_w_m2": 31.04,
+      "delta_t_sub_hc0_c": 12.1,
+      "delta_t_sub_hc6_c": 3.58,
+      "delta_t_sub_hc12_c": 2.11
+    },
+    {
+      "regime": "sg_tropical_partly_cloudy",
+      "regime_label": "Singapore Tropical Partly Cloudy (PWV ~41 mm + 35% cloud cover)",
+      "emitter": "broadband_pdrc_984",
+      "emitter_label": "Broadband PDRC (R=0.984, eps=0.95, Han 2022 BaSO4/PVDF)",
+      "t_amb_c": 31.0,
+      "g_solar_w_m2": 750.0,
+      "eps_sky_eff": 0.8816,
+      "p_rad_at_tamb_w_m2": 447.16,
+      "p_atm_absorbed_w_m2": 394.21,
+      "p_net_ir_8_13_w_m2": 36.37,
+      "p_net_ir_out_w_m2": 16.59,
+      "p_solar_abs_w_m2": 12.0,
+      "p_net_at_tamb_w_m2": 40.95,
+      "delta_t_sub_hc0_c": 7.07,
+      "delta_t_sub_hc6_c": 3.44,
+      "delta_t_sub_hc12_c": 2.28
+    },
+    {
+      "regime": "sg_tropical_partly_cloudy",
+      "regime_label": "Singapore Tropical Partly Cloudy (PWV ~41 mm + 35% cloud cover)",
+      "emitter": "selective_pdrc_984",
+      "emitter_label": "Ideal Selective PDRC (R=0.984, eps_8-13=0.95, eps_out=0.10)",
+      "t_amb_c": 31.0,
+      "g_solar_w_m2": 750.0,
+      "eps_sky_eff": 0.8816,
+      "p_rad_at_tamb_w_m2": 181.14,
+      "p_atm_absorbed_w_m2": 143.18,
+      "p_net_ir_8_13_w_m2": 35.78,
+      "p_net_ir_out_w_m2": 2.18,
+      "p_solar_abs_w_m2": 12.0,
+      "p_net_at_tamb_w_m2": 25.96,
+      "delta_t_sub_hc0_c": 10.12,
+      "delta_t_sub_hc6_c": 3.0,
+      "delta_t_sub_hc12_c": 1.77
+    }
+  ],
+  "solar_reflectance_sensitivity_sg": [
+    {
+      "r_solar": 0.985,
+      "notes": "Ultra-white fresh lab target (Han 2022 / Li 2021)",
+      "p_solar_abs_w_m2": 15.0,
+      "delta_p_solar_vs_0985_w_m2": 0.0,
+      "broadband_p_net_tamb_w_m2": 36.39,
+      "broadband_dt_sub_hc0_c": 6.19,
+      "broadband_dt_sub_hc6_c": 3.04,
+      "broadband_dt_sub_hc12_c": 2.02,
+      "selective_p_net_tamb_w_m2": 32.04,
+      "selective_dt_sub_hc0_c": 12.52,
+      "selective_dt_sub_hc6_c": 3.7,
+      "selective_dt_sub_hc12_c": 2.18
+    },
+    {
+      "r_solar": 0.97,
+      "notes": "SG tropical sub-ambient threshold (Han 2022 / i2Cool nominal)",
+      "p_solar_abs_w_m2": 30.0,
+      "delta_p_solar_vs_0985_w_m2": 15.0,
+      "broadband_p_net_tamb_w_m2": 21.39,
+      "broadband_dt_sub_hc0_c": 3.59,
+      "broadband_dt_sub_hc6_c": 1.78,
+      "broadband_dt_sub_hc12_c": 1.19,
+      "selective_p_net_tamb_w_m2": 17.04,
+      "selective_dt_sub_hc0_c": 6.47,
+      "selective_dt_sub_hc6_c": 1.96,
+      "selective_dt_sub_hc12_c": 1.16
+    },
+    {
+      "r_solar": 0.95,
+      "notes": "Fresh commercial PDRC film (SPACECOOL / aged BaSO4)",
+      "p_solar_abs_w_m2": 50.0,
+      "delta_p_solar_vs_0985_w_m2": 35.0,
+      "broadband_p_net_tamb_w_m2": 1.39,
+      "broadband_dt_sub_hc0_c": 0.23,
+      "broadband_dt_sub_hc6_c": 0.12,
+      "broadband_dt_sub_hc12_c": 0.08,
+      "selective_p_net_tamb_w_m2": -2.96,
+      "selective_dt_sub_hc0_c": -1.08,
+      "selective_dt_sub_hc6_c": -0.34,
+      "selective_dt_sub_hc12_c": -0.2
+    },
+    {
+      "r_solar": 0.941,
+      "notes": "Fresh co-extruded TPO/TiO2+PBE/BN (Nie et al. 2026)",
+      "p_solar_abs_w_m2": 59.0,
+      "delta_p_solar_vs_0985_w_m2": 44.0,
+      "broadband_p_net_tamb_w_m2": -7.61,
+      "broadband_dt_sub_hc0_c": -1.25,
+      "broadband_dt_sub_hc6_c": -0.63,
+      "broadband_dt_sub_hc12_c": -0.42,
+      "selective_p_net_tamb_w_m2": -11.96,
+      "selective_dt_sub_hc0_c": -4.31,
+      "selective_dt_sub_hc6_c": -1.37,
+      "selective_dt_sub_hc12_c": -0.81
+    },
+    {
+      "r_solar": 0.9,
+      "notes": "Mild tropical soiling / early biofouling",
+      "p_solar_abs_w_m2": 100.0,
+      "delta_p_solar_vs_0985_w_m2": 85.0,
+      "broadband_p_net_tamb_w_m2": -48.61,
+      "broadband_dt_sub_hc0_c": -7.72,
+      "broadband_dt_sub_hc6_c": -3.99,
+      "broadband_dt_sub_hc12_c": -2.68,
+      "selective_p_net_tamb_w_m2": -52.96,
+      "selective_dt_sub_hc0_c": -17.97,
+      "selective_dt_sub_hc6_c": -6.02,
+      "selective_dt_sub_hc12_c": -3.59
+    },
+    {
+      "r_solar": 0.86,
+      "notes": "2,800 h Xe-lamp + fouling (Nie et al. 2026)",
+      "p_solar_abs_w_m2": 140.0,
+      "delta_p_solar_vs_0985_w_m2": 125.0,
+      "broadband_p_net_tamb_w_m2": -88.61,
+      "broadband_dt_sub_hc0_c": -13.67,
+      "broadband_dt_sub_hc6_c": -7.22,
+      "broadband_dt_sub_hc12_c": -4.87,
+      "selective_p_net_tamb_w_m2": -92.96,
+      "selective_dt_sub_hc0_c": -29.94,
+      "selective_dt_sub_hc6_c": -10.5,
+      "selective_dt_sub_hc12_c": -6.28
+    },
+    {
+      "r_solar": 0.83,
+      "notes": "10-yr equivalent aging / standard white paint (EPA AP-42 good white)",
+      "p_solar_abs_w_m2": 170.0,
+      "delta_p_solar_vs_0985_w_m2": 155.0,
+      "broadband_p_net_tamb_w_m2": -118.61,
+      "broadband_dt_sub_hc0_c": -17.92,
+      "broadband_dt_sub_hc6_c": -9.6,
+      "broadband_dt_sub_hc12_c": -6.5,
+      "selective_p_net_tamb_w_m2": -122.96,
+      "selective_dt_sub_hc0_c": -38.25,
+      "selective_dt_sub_hc6_c": -13.83,
+      "selective_dt_sub_hc12_c": -8.3
+    }
+  ],
+  "emittance_hc_sweep": [
+    {
+      "eps_8_13": 0.95,
+      "h_c_w_m2k": 0.0,
+      "broadband_p_net_tamb_w_m2": 26.39,
+      "broadband_dt_sub_c": 4.45,
+      "selective_p_net_tamb_w_m2": 22.04,
+      "selective_dt_sub_c": 8.44
+    },
+    {
+      "eps_8_13": 0.95,
+      "h_c_w_m2k": 6.0,
+      "broadband_p_net_tamb_w_m2": 26.39,
+      "broadband_dt_sub_c": 2.2,
+      "selective_p_net_tamb_w_m2": 22.04,
+      "selective_dt_sub_c": 2.54
+    },
+    {
+      "eps_8_13": 0.95,
+      "h_c_w_m2k": 12.0,
+      "broadband_p_net_tamb_w_m2": 26.39,
+      "broadband_dt_sub_c": 1.46,
+      "selective_p_net_tamb_w_m2": 22.04,
+      "selective_dt_sub_c": 1.5
+    },
+    {
+      "eps_8_13": 0.9,
+      "h_c_w_m2k": 0.0,
+      "broadband_p_net_tamb_w_m2": 23.69,
+      "broadband_dt_sub_c": 4.21,
+      "selective_p_net_tamb_w_m2": 19.59,
+      "selective_dt_sub_c": 7.84
+    },
+    {
+      "eps_8_13": 0.9,
+      "h_c_w_m2k": 6.0,
+      "broadband_p_net_tamb_w_m2": 23.69,
+      "broadband_dt_sub_c": 2.03,
+      "selective_p_net_tamb_w_m2": 19.59,
+      "selective_dt_sub_c": 2.29
+    },
+    {
+      "eps_8_13": 0.9,
+      "h_c_w_m2k": 12.0,
+      "broadband_p_net_tamb_w_m2": 23.69,
+      "broadband_dt_sub_c": 1.34,
+      "selective_p_net_tamb_w_m2": 19.59,
+      "selective_dt_sub_c": 1.34
+    },
+    {
+      "eps_8_13": 0.8,
+      "h_c_w_m2k": 0.0,
+      "broadband_p_net_tamb_w_m2": 18.28,
+      "broadband_dt_sub_c": 3.65,
+      "selective_p_net_tamb_w_m2": 14.7,
+      "selective_dt_sub_c": 6.45
+    },
+    {
+      "eps_8_13": 0.8,
+      "h_c_w_m2k": 6.0,
+      "broadband_p_net_tamb_w_m2": 18.28,
+      "broadband_dt_sub_c": 1.65,
+      "selective_p_net_tamb_w_m2": 14.7,
+      "selective_dt_sub_c": 1.76
+    },
+    {
+      "eps_8_13": 0.8,
+      "h_c_w_m2k": 12.0,
+      "broadband_p_net_tamb_w_m2": 18.28,
+      "broadband_dt_sub_c": 1.07,
+      "selective_p_net_tamb_w_m2": 14.7,
+      "selective_dt_sub_c": 1.02
+    },
+    {
+      "eps_8_13": 0.7,
+      "h_c_w_m2k": 0.0,
+      "broadband_p_net_tamb_w_m2": 12.87,
+      "broadband_dt_sub_c": 2.92,
+      "selective_p_net_tamb_w_m2": 9.8,
+      "selective_dt_sub_c": 4.76
+    },
+    {
+      "eps_8_13": 0.7,
+      "h_c_w_m2k": 6.0,
+      "broadband_p_net_tamb_w_m2": 12.87,
+      "broadband_dt_sub_c": 1.23,
+      "selective_p_net_tamb_w_m2": 9.8,
+      "selective_dt_sub_c": 1.21
+    },
+    {
+      "eps_8_13": 0.7,
+      "h_c_w_m2k": 12.0,
+      "broadband_p_net_tamb_w_m2": 12.87,
+      "broadband_dt_sub_c": 0.78,
+      "selective_p_net_tamb_w_m2": 9.8,
+      "selective_dt_sub_c": 0.7
+    }
+  ],
+  "tau_atm_sweep": [
+    {
+      "tau_8_13": 0.85,
+      "tau_16_22": 0.45,
+      "broadband_p_net_tamb_w_m2": 102.02,
+      "broadband_dt_sub_hc6_c": 8.64,
+      "selective_p_net_tamb_w_m2": 80.27,
+      "selective_dt_sub_hc6_c": 9.33
+    },
+    {
+      "tau_8_13": 0.65,
+      "tau_16_22": 0.15,
+      "broadband_p_net_tamb_w_m2": 51.97,
+      "broadband_dt_sub_hc6_c": 4.36,
+      "selective_p_net_tamb_w_m2": 43.82,
+      "selective_dt_sub_hc6_c": 5.06
+    },
+    {
+      "tau_8_13": 0.5,
+      "tau_16_22": 0.04,
+      "broadband_p_net_tamb_w_m2": 26.39,
+      "broadband_dt_sub_hc6_c": 2.2,
+      "selective_p_net_tamb_w_m2": 22.04,
+      "selective_dt_sub_hc6_c": 2.54
+    },
+    {
+      "tau_8_13": 0.35,
+      "tau_16_22": 0.04,
+      "broadband_p_net_tamb_w_m2": 7.86,
+      "broadband_dt_sub_hc6_c": 0.65,
+      "selective_p_net_tamb_w_m2": 4.04,
+      "selective_dt_sub_hc6_c": 0.46
+    }
+  ],
+  "building_roof_engineering_check": {
+    "annual_ghi_baseline_w_m2": 450.0,
+    "annual_ghi_baseline_kwh_m2_yr": 1642.5,
+    "shared_baseline_tariff_sgd_kwh": 0.24,
+    "gemini_neon_ideal_1to1": {
+      "provenance": "assumed/hypothetical (Gemini Neon Ref 73 reproduction audit check)",
+      "roof_area_m2": 10000.0,
+      "assumed_net_cooling_w_m2": 25.0,
+      "daytime_hours_yr": 3650.0,
+      "chiller_cop": 4.0,
+      "electricity_tariff_sgd_kwh": 0.25,
+      "sg_gef_2025_kg_kwh": 0.404,
+      "capex_sgd_m2": 18.0,
+      "capex_total_sgd": 180000.0,
+      "thermal_load_saved_kwh_yr": 912500.0,
+      "electricity_saved_kwh_yr": 228125.0,
+      "cost_savings_sgd_yr": 57031.25,
+      "co2_abated_t_yr": 92.162,
+      "simple_payback_yr": 3.16
+    },
+    "coupled_envelope_u_value_cases": [
+      {
+        "u_roof_w_m2k": 0.3,
+        "ts_grey_c": 43.76,
+        "ts_white_c": 34.0,
+        "ts_aged_pdrc_c": 32.41,
+        "ts_fresh_pdrc_c": 29.52,
+        "fresh_pdrc_vs_conv_white": {
+          "dq_w_m2": 1.35,
+          "elec_kwh_yr": 12273.5,
+          "savings_sgd_yr": 2945.6,
+          "co2_t_yr": 4.96,
+          "payback_yr": 61.11
+        },
+        "aged_pdrc_vs_conv_white": {
+          "dq_w_m2": 0.48,
+          "elec_kwh_yr": 4352.3,
+          "savings_sgd_yr": 1044.6,
+          "co2_t_yr": 1.76,
+          "payback_yr": 172.32
+        },
+        "fresh_pdrc_vs_aged_grey": {
+          "dq_w_m2": 4.27,
+          "elec_kwh_yr": 38991.0,
+          "savings_sgd_yr": 9357.8,
+          "co2_t_yr": 15.75,
+          "payback_yr": 19.24
+        }
+      },
+      {
+        "u_roof_w_m2k": 0.5,
+        "ts_grey_c": 43.55,
+        "ts_white_c": 33.89,
+        "ts_aged_pdrc_c": 32.32,
+        "ts_fresh_pdrc_c": 29.46,
+        "fresh_pdrc_vs_conv_white": {
+          "dq_w_m2": 2.22,
+          "elec_kwh_yr": 20232.0,
+          "savings_sgd_yr": 4855.7,
+          "co2_t_yr": 8.17,
+          "payback_yr": 37.07
+        },
+        "aged_pdrc_vs_conv_white": {
+          "dq_w_m2": 0.79,
+          "elec_kwh_yr": 7172.5,
+          "savings_sgd_yr": 1721.4,
+          "co2_t_yr": 2.9,
+          "payback_yr": 104.57
+        },
+        "fresh_pdrc_vs_aged_grey": {
+          "dq_w_m2": 7.05,
+          "elec_kwh_yr": 64306.0,
+          "savings_sgd_yr": 15433.4,
+          "co2_t_yr": 25.98,
+          "payback_yr": 11.66
+        }
+      },
+      {
+        "u_roof_w_m2k": 1.0,
+        "ts_grey_c": 43.05,
+        "ts_white_c": 33.63,
+        "ts_aged_pdrc_c": 32.1,
+        "ts_fresh_pdrc_c": 29.31,
+        "fresh_pdrc_vs_conv_white": {
+          "dq_w_m2": 4.32,
+          "elec_kwh_yr": 39385.9,
+          "savings_sgd_yr": 9452.6,
+          "co2_t_yr": 15.91,
+          "payback_yr": 19.04
+        },
+        "aged_pdrc_vs_conv_white": {
+          "dq_w_m2": 1.53,
+          "elec_kwh_yr": 13953.5,
+          "savings_sgd_yr": 3348.8,
+          "co2_t_yr": 5.64,
+          "payback_yr": 53.75
+        },
+        "fresh_pdrc_vs_aged_grey": {
+          "dq_w_m2": 13.74,
+          "elec_kwh_yr": 125333.0,
+          "savings_sgd_yr": 30079.9,
+          "co2_t_yr": 50.63,
+          "payback_yr": 5.98
+        }
+      },
+      {
+        "u_roof_w_m2k": 1.5,
+        "ts_grey_c": 42.57,
+        "ts_white_c": 33.38,
+        "ts_aged_pdrc_c": 31.89,
+        "ts_fresh_pdrc_c": 29.18,
+        "fresh_pdrc_vs_conv_white": {
+          "dq_w_m2": 6.31,
+          "elec_kwh_yr": 57543.8,
+          "savings_sgd_yr": 13810.5,
+          "co2_t_yr": 23.25,
+          "payback_yr": 13.03
+        },
+        "aged_pdrc_vs_conv_white": {
+          "dq_w_m2": 2.23,
+          "elec_kwh_yr": 20373.2,
+          "savings_sgd_yr": 4889.6,
+          "co2_t_yr": 8.23,
+          "payback_yr": 36.81
+        },
+        "fresh_pdrc_vs_aged_grey": {
+          "dq_w_m2": 20.09,
+          "elec_kwh_yr": 183316.4,
+          "savings_sgd_yr": 43995.9,
+          "co2_t_yr": 74.06,
+          "payback_yr": 4.09
+        }
+      },
+      {
+        "u_roof_w_m2k": 3.0,
+        "ts_grey_c": 41.26,
+        "ts_white_c": 32.7,
+        "ts_aged_pdrc_c": 31.33,
+        "ts_fresh_pdrc_c": 28.8,
+        "fresh_pdrc_vs_conv_white": {
+          "dq_w_m2": 11.7,
+          "elec_kwh_yr": 106748.9,
+          "savings_sgd_yr": 25619.7,
+          "co2_t_yr": 43.13,
+          "payback_yr": 7.03
+        },
+        "aged_pdrc_vs_conv_white": {
+          "dq_w_m2": 4.13,
+          "elec_kwh_yr": 37727.0,
+          "savings_sgd_yr": 9054.5,
+          "co2_t_yr": 15.24,
+          "payback_yr": 19.88
+        },
+        "fresh_pdrc_vs_aged_grey": {
+          "dq_w_m2": 37.38,
+          "elec_kwh_yr": 341054.8,
+          "savings_sgd_yr": 81853.1,
+          "co2_t_yr": 137.79,
+          "payback_yr": 2.2
+        }
+      }
+    ],
+    "coupled_envelope_clear_sky_650w_sensitivity": [
+      {
+        "u_roof_w_m2k": 0.3,
+        "ts_grey_c": 50.1,
+        "ts_white_c": 36.2,
+        "ts_aged_pdrc_c": 33.94,
+        "ts_fresh_pdrc_c": 29.79,
+        "fresh_pdrc_vs_conv_white": {
+          "dq_w_m2": 1.92,
+          "elec_kwh_yr": 17532.5,
+          "savings_sgd_yr": 4207.8,
+          "co2_t_yr": 7.08,
+          "payback_yr": 42.78
+        },
+        "aged_pdrc_vs_conv_white": {
+          "dq_w_m2": 0.68,
+          "elec_kwh_yr": 6174.4,
+          "savings_sgd_yr": 1481.8,
+          "co2_t_yr": 2.49,
+          "payback_yr": 121.47
+        },
+        "fresh_pdrc_vs_aged_grey": {
+          "dq_w_m2": 6.09,
+          "elec_kwh_yr": 55589.4,
+          "savings_sgd_yr": 13341.4,
+          "co2_t_yr": 22.46,
+          "payback_yr": 13.49
+        }
+      },
+      {
+        "u_roof_w_m2k": 0.5,
+        "ts_grey_c": 49.83,
+        "ts_white_c": 36.06,
+        "ts_aged_pdrc_c": 33.83,
+        "ts_fresh_pdrc_c": 29.73,
+        "fresh_pdrc_vs_conv_white": {
+          "dq_w_m2": 3.17,
+          "elec_kwh_yr": 28905.4,
+          "savings_sgd_yr": 6937.3,
+          "co2_t_yr": 11.68,
+          "payback_yr": 25.95
+        },
+        "aged_pdrc_vs_conv_white": {
+          "dq_w_m2": 1.12,
+          "elec_kwh_yr": 10177.5,
+          "savings_sgd_yr": 2442.6,
+          "co2_t_yr": 4.11,
+          "payback_yr": 73.69
+        },
+        "fresh_pdrc_vs_aged_grey": {
+          "dq_w_m2": 10.05,
+          "elec_kwh_yr": 91703.5,
+          "savings_sgd_yr": 22008.8,
+          "co2_t_yr": 37.05,
+          "payback_yr": 8.18
+        }
+      },
+      {
+        "u_roof_w_m2k": 1.0,
+        "ts_grey_c": 49.18,
+        "ts_white_c": 35.75,
+        "ts_aged_pdrc_c": 33.57,
+        "ts_fresh_pdrc_c": 29.58,
+        "fresh_pdrc_vs_conv_white": {
+          "dq_w_m2": 6.17,
+          "elec_kwh_yr": 56290.1,
+          "savings_sgd_yr": 13509.6,
+          "co2_t_yr": 22.74,
+          "payback_yr": 13.32
+        },
+        "aged_pdrc_vs_conv_white": {
+          "dq_w_m2": 2.17,
+          "elec_kwh_yr": 19810.1,
+          "savings_sgd_yr": 4754.4,
+          "co2_t_yr": 8.0,
+          "payback_yr": 37.86
+        },
+        "fresh_pdrc_vs_aged_grey": {
+          "dq_w_m2": 19.6,
+          "elec_kwh_yr": 178835.8,
+          "savings_sgd_yr": 42920.6,
+          "co2_t_yr": 72.25,
+          "payback_yr": 4.19
+        }
+      },
+      {
+        "u_roof_w_m2k": 1.5,
+        "ts_grey_c": 48.55,
+        "ts_white_c": 35.44,
+        "ts_aged_pdrc_c": 33.33,
+        "ts_fresh_pdrc_c": 29.43,
+        "fresh_pdrc_vs_conv_white": {
+          "dq_w_m2": 9.02,
+          "elec_kwh_yr": 82268.1,
+          "savings_sgd_yr": 19744.3,
+          "co2_t_yr": 33.24,
+          "payback_yr": 9.12
+        },
+        "aged_pdrc_vs_conv_white": {
+          "dq_w_m2": 3.17,
+          "elec_kwh_yr": 28939.1,
+          "savings_sgd_yr": 6945.4,
+          "co2_t_yr": 11.69,
+          "payback_yr": 25.92
+        },
+        "fresh_pdrc_vs_aged_grey": {
+          "dq_w_m2": 28.68,
+          "elec_kwh_yr": 261714.0,
+          "savings_sgd_yr": 62811.4,
+          "co2_t_yr": 105.73,
+          "payback_yr": 2.87
+        }
+      },
+      {
+        "u_roof_w_m2k": 3.0,
+        "ts_grey_c": 46.86,
+        "ts_white_c": 34.62,
+        "ts_aged_pdrc_c": 32.66,
+        "ts_fresh_pdrc_c": 29.04,
+        "fresh_pdrc_vs_conv_white": {
+          "dq_w_m2": 16.74,
+          "elec_kwh_yr": 152746.2,
+          "savings_sgd_yr": 36659.1,
+          "co2_t_yr": 61.71,
+          "payback_yr": 4.91
+        },
+        "aged_pdrc_vs_conv_white": {
+          "dq_w_m2": 5.88,
+          "elec_kwh_yr": 53661.2,
+          "savings_sgd_yr": 12878.7,
+          "co2_t_yr": 21.68,
+          "payback_yr": 13.98
+        },
+        "fresh_pdrc_vs_aged_grey": {
+          "dq_w_m2": 53.44,
+          "elec_kwh_yr": 487604.6,
+          "savings_sgd_yr": 117025.1,
+          "co2_t_yr": 196.99,
+          "payback_yr": 1.54
+        }
+      }
+    ],
+    "electricity_tariff_sensitivity": [
+      {
+        "tariff_label": "Low renewable PPA (US$100/MWh)",
+        "tariff_sgd_kwh": 0.133,
+        "tariff_usd_mwh": 100.0,
+        "u05_vs_white_savings_sgd_yr": 2690.9,
+        "u05_vs_white_payback_yr": 66.89,
+        "u05_vs_grey_payback_yr": 21.05,
+        "u10_vs_white_savings_sgd_yr": 5238.3,
+        "u10_vs_white_payback_yr": 34.36,
+        "u10_vs_grey_payback_yr": 10.8
+      },
+      {
+        "tariff_label": "SG industrial baseline (US$180/MWh)",
+        "tariff_sgd_kwh": 0.2394,
+        "tariff_usd_mwh": 180.0,
+        "u05_vs_white_savings_sgd_yr": 4843.5,
+        "u05_vs_white_payback_yr": 37.16,
+        "u05_vs_grey_payback_yr": 11.69,
+        "u10_vs_white_savings_sgd_yr": 9429.0,
+        "u10_vs_white_payback_yr": 19.09,
+        "u10_vs_grey_payback_yr": 6.0
+      },
+      {
+        "tariff_label": "SG shared baseline (S$0.24/kWh)",
+        "tariff_sgd_kwh": 0.24,
+        "tariff_usd_mwh": 180.45,
+        "u05_vs_white_savings_sgd_yr": 4855.7,
+        "u05_vs_white_payback_yr": 37.07,
+        "u05_vs_grey_payback_yr": 11.66,
+        "u10_vs_white_savings_sgd_yr": 9452.6,
+        "u10_vs_white_payback_yr": 19.04,
+        "u10_vs_grey_payback_yr": 5.98
+      },
+      {
+        "tariff_label": "Gemini Neon audit (S$0.25/kWh)",
+        "tariff_sgd_kwh": 0.25,
+        "tariff_usd_mwh": 187.97,
+        "u05_vs_white_savings_sgd_yr": 5058.0,
+        "u05_vs_white_payback_yr": 35.59,
+        "u05_vs_grey_payback_yr": 11.2,
+        "u10_vs_white_savings_sgd_yr": 9846.5,
+        "u10_vs_white_payback_yr": 18.28,
+        "u10_vs_grey_payback_yr": 5.74
+      },
+      {
+        "tariff_label": "SP Q4 2026 tariff (S$0.2859/kWh)",
+        "tariff_sgd_kwh": 0.2859,
+        "tariff_usd_mwh": 214.96,
+        "u05_vs_white_savings_sgd_yr": 5784.3,
+        "u05_vs_white_payback_yr": 31.12,
+        "u05_vs_grey_payback_yr": 9.79,
+        "u10_vs_white_savings_sgd_yr": 11260.4,
+        "u10_vs_white_payback_yr": 15.99,
+        "u10_vs_grey_payback_yr": 5.02
+      }
+    ],
+    "sll_materiality_check": {
+      "slgs_min_loan_sgd": 20000000.0,
+      "slgs_grant_cap_sgd": 125000.0,
+      "example_reit_sll_sgd": 100000000.0,
+      "ratchet_bps_typical": 5.0,
+      "ratchet_value_sgd_yr": 50000.0,
+      "co2_ideal_1to1_t_yr": 92.16,
+      "co2_realistic_insulated_u05_vs_white_t_yr": 8.17,
+      "co2_realistic_insulated_u10_vs_grey_t_yr": 50.63
+    }
+  },
+  "voc_tank_assumptions": {
+    "provenance": "assumed (explicitly tagged thermal & EPA AP-42 geometry assumptions)",
+    "t_amb_day_c": 32.0,
+    "g_peak_day_w_m2": 1000.0,
+    "h_c_day_w_m2k": 12.0,
+    "t_bulk_day_c": 31.0,
+    "t_amb_night_c": 26.5,
+    "t_bulk_night_c": 29.0,
+    "h_c_night_w_m2k": 6.0,
+    "u_tank_vapor_w_m2k": 4.0,
+    "cloud_fraction_night": 0.25,
+    "tank_diameter_m": 10.0,
+    "vapor_space_outage_h_vo_m": 3.0,
+    "p_atm_kpa": 101.325
+  },
+  "voc_tank_breathing_loss_sensitivity": [
+    {
+      "coating": "aged_grey_tank",
+      "label": "Aged grey/rusted steel tank (R=0.40)",
+      "r_solar": 0.4,
+      "eps_ir": 0.85,
+      "peak_roof_temp_c": 56.86,
+      "night_roof_temp_c": 24.18,
+      "peak_liquid_surf_c": 43.93,
+      "min_liquid_surf_c": 26.59,
+      "avg_liquid_surf_c": 35.26,
+      "diurnal_temp_swing_c": 17.34,
+      "toluene_pva_kpa": 6.315,
+      "toluene_pmax_kpa": 9.423,
+      "toluene_dp_kpa": 5.308,
+      "toluene_wv_kg_m3": 0.2269,
+      "toluene_ke_expansion": 0.11209,
+      "toluene_ks_saturation": 0.6767,
+      "toluene_standing_loss_kg_yr": 1480.1,
+      "n_hexane_pva_kpa": 30.923,
+      "n_hexane_pmax_kpa": 43.259,
+      "n_hexane_dp_kpa": 21.661,
+      "n_hexane_wv_kg_m3": 1.0393,
+      "n_hexane_ke_expansion": 0.36389,
+      "n_hexane_ks_saturation": 0.2994,
+      "n_hexane_standing_loss_kg_yr": 9738.9,
+      "toluene_reduction_vs_good_white_pct": -190.6,
+      "toluene_reduction_vs_aged_grey_pct": 0.0,
+      "n_hexane_reduction_vs_good_white_pct": -190.7,
+      "n_hexane_reduction_vs_aged_grey_pct": 0.0
+    },
+    {
+      "coating": "aged_white_tank",
+      "label": "EPA AP-42 aged white paint (alpha=0.34, R=0.66)",
+      "r_solar": 0.66,
+      "eps_ir": 0.9,
+      "peak_roof_temp_c": 44.99,
+      "night_roof_temp_c": 24.05,
+      "peak_liquid_surf_c": 37.99,
+      "min_liquid_surf_c": 26.53,
+      "avg_liquid_surf_c": 32.26,
+      "diurnal_temp_swing_c": 11.47,
+      "toluene_pva_kpa": 5.463,
+      "toluene_pmax_kpa": 7.185,
+      "toluene_dp_kpa": 3.085,
+      "toluene_wv_kg_m3": 0.1982,
+      "toluene_ke_expansion": 0.06972,
+      "toluene_ks_saturation": 0.7075,
+      "toluene_standing_loss_kg_yr": 841.0,
+      "n_hexane_pva_kpa": 27.387,
+      "n_hexane_pmax_kpa": 34.46,
+      "n_hexane_dp_kpa": 12.921,
+      "n_hexane_wv_kg_m3": 0.9295,
+      "n_hexane_ke_expansion": 0.2123,
+      "n_hexane_ks_saturation": 0.3255,
+      "n_hexane_standing_loss_kg_yr": 5523.9,
+      "toluene_reduction_vs_good_white_pct": -65.1,
+      "toluene_reduction_vs_aged_grey_pct": 43.2,
+      "n_hexane_reduction_vs_good_white_pct": -64.9,
+      "n_hexane_reduction_vs_aged_grey_pct": 43.3
+    },
+    {
+      "coating": "good_white_tank",
+      "label": "EPA AP-42 good white paint (alpha=0.17, R=0.83)",
+      "r_solar": 0.83,
+      "eps_ir": 0.9,
+      "peak_roof_temp_c": 37.36,
+      "night_roof_temp_c": 24.05,
+      "peak_liquid_surf_c": 34.18,
+      "min_liquid_surf_c": 26.53,
+      "avg_liquid_surf_c": 30.35,
+      "diurnal_temp_swing_c": 7.65,
+      "toluene_pva_kpa": 4.973,
+      "toluene_pmax_kpa": 5.996,
+      "toluene_dp_kpa": 1.895,
+      "toluene_wv_kg_m3": 0.1816,
+      "toluene_ke_expansion": 0.04488,
+      "toluene_ks_saturation": 0.7266,
+      "toluene_standing_loss_kg_yr": 509.3,
+      "n_hexane_pva_kpa": 25.314,
+      "n_hexane_pmax_kpa": 29.609,
+      "n_hexane_dp_kpa": 8.07,
+      "n_hexane_wv_kg_m3": 0.8645,
+      "n_hexane_ke_expansion": 0.13138,
+      "n_hexane_ks_saturation": 0.343,
+      "n_hexane_standing_loss_kg_yr": 3350.6,
+      "toluene_reduction_vs_good_white_pct": 0.0,
+      "toluene_reduction_vs_aged_grey_pct": 65.6,
+      "n_hexane_reduction_vs_good_white_pct": 0.0,
+      "n_hexane_reduction_vs_aged_grey_pct": 65.6
+    },
+    {
+      "coating": "aged_pdrc_tank",
+      "label": "Aged/biofouled PDRC (R=0.86)",
+      "r_solar": 0.86,
+      "eps_ir": 0.93,
+      "peak_roof_temp_c": 35.89,
+      "night_roof_temp_c": 23.98,
+      "peak_liquid_surf_c": 33.44,
+      "min_liquid_surf_c": 26.49,
+      "avg_liquid_surf_c": 29.97,
+      "diurnal_temp_swing_c": 6.95,
+      "toluene_pva_kpa": 4.879,
+      "toluene_pmax_kpa": 5.787,
+      "toluene_dp_kpa": 1.694,
+      "toluene_wv_kg_m3": 0.1784,
+      "toluene_ke_expansion": 0.0405,
+      "toluene_ks_saturation": 0.7304,
+      "toluene_standing_loss_kg_yr": 453.7,
+      "n_hexane_pva_kpa": 24.91,
+      "n_hexane_pmax_kpa": 28.74,
+      "n_hexane_dp_kpa": 7.235,
+      "n_hexane_wv_kg_m3": 0.8518,
+      "n_hexane_ke_expansion": 0.11762,
+      "n_hexane_ks_saturation": 0.3467,
+      "n_hexane_standing_loss_kg_yr": 2987.0,
+      "toluene_reduction_vs_good_white_pct": 10.9,
+      "toluene_reduction_vs_aged_grey_pct": 69.3,
+      "n_hexane_reduction_vs_good_white_pct": 10.9,
+      "n_hexane_reduction_vs_aged_grey_pct": 69.3
+    },
+    {
+      "coating": "fresh_pdrc_tank",
+      "label": "Fresh PDRC metamaterial (R=0.975)",
+      "r_solar": 0.975,
+      "eps_ir": 0.95,
+      "peak_roof_temp_c": 30.62,
+      "night_roof_temp_c": 23.93,
+      "peak_liquid_surf_c": 30.81,
+      "min_liquid_surf_c": 26.47,
+      "avg_liquid_surf_c": 28.64,
+      "diurnal_temp_swing_c": 4.34,
+      "toluene_pva_kpa": 4.565,
+      "toluene_pmax_kpa": 5.087,
+      "toluene_dp_kpa": 0.999,
+      "toluene_wv_kg_m3": 0.1676,
+      "toluene_ke_expansion": 0.02472,
+      "toluene_ks_saturation": 0.7433,
+      "toluene_standing_loss_kg_yr": 264.9,
+      "n_hexane_pva_kpa": 23.56,
+      "n_hexane_pmax_kpa": 25.798,
+      "n_hexane_dp_kpa": 4.316,
+      "n_hexane_wv_kg_m3": 0.8092,
+      "n_hexane_ke_expansion": 0.06989,
+      "n_hexane_ks_saturation": 0.3594,
+      "n_hexane_standing_loss_kg_yr": 1748.0,
+      "toluene_reduction_vs_good_white_pct": 48.0,
+      "toluene_reduction_vs_aged_grey_pct": 82.1,
+      "n_hexane_reduction_vs_good_white_pct": 47.8,
+      "n_hexane_reduction_vs_aged_grey_pct": 82.1
+    }
+  ],
+  "outdoor_bess_enclosure_scenario": {
+    "provenance": "hypothetical engineering scenario (baseline G=450 W/m^2 SERIS GHI + 650 W/m^2 clear-sky sensitivity)",
+    "exposed_area_m2": 75.0,
+    "enclosure_u_w_m2k": 1.2,
+    "hvac_cop": 3.0,
+    "cases": {
+      "standard_grey_bess": {
+        "ts_c": 41.89,
+        "q_in_w_m2": 20.27
+      },
+      "standard_white_bess": {
+        "ts_c": 33.59,
+        "q_in_w_m2": 10.31
+      },
+      "fresh_pdrc_bess": {
+        "ts_c": 29.32,
+        "q_in_w_m2": 5.18
+      }
+    },
+    "dq_vs_grey_w_m2": 15.09,
+    "dq_vs_white_w_m2": 5.13,
+    "elec_saved_vs_grey_kwh_yr": 1377.0,
+    "elec_saved_vs_white_kwh_yr": 468.1,
+    "clear_sky_650w_sensitivity": {
+      "g_day_avg_w_m2": 650.0,
+      "cases": {
+        "standard_grey_bess": {
+          "ts_c": 47.52,
+          "q_in_w_m2": 27.02
+        },
+        "standard_white_bess": {
+          "ts_c": 35.69,
+          "q_in_w_m2": 12.82
+        },
+        "fresh_pdrc_bess": {
+          "ts_c": 29.58,
+          "q_in_w_m2": 5.5
+        }
+      },
+      "dq_vs_grey_w_m2": 21.52,
+      "dq_vs_white_w_m2": 7.32,
+      "elec_saved_vs_grey_kwh_yr": 1963.7,
+      "elec_saved_vs_white_kwh_yr": 667.9
+    }
+  }
+}
